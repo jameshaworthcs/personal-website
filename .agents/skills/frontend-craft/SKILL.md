@@ -29,7 +29,7 @@ readiness, and CV parity while elevating visual clarity from top to bottom.
    and `images: { unoptimized: true }`. No server runtime features, API routes,
    or dynamic image optimisation.
 2. **Self-hosted fonts only**: Load fonts exclusively through `next/font`
-   (currently `Geist` / `Geist_Mono` in `app/layout.tsx`, served from the site
+   (currently single-family `Geist` in `app/layout.tsx`, served from the site
    itself). **Never** add Google Fonts CDN `<link>` tags (`fonts.googleapis.com`
    / `fonts.gstatic.com`) or external font hosts.
 3. **Real photography and screenshots only**: Use the real headshot
@@ -75,41 +75,45 @@ readiness, and CV parity while elevating visual clarity from top to bottom.
   than mixing bordered rounded card boxes in one section and hairline rows in
   the next. Never nest bordered cards inside bordered cards.
 - **Readable prose measure**: Keep body paragraphs and lists comfortably
-  readable (`<= 65ch` on prose blocks) within the page container, and verify
-  zero horizontal overflow down to `320px`.
+  readable (target ~65–75 actual characters per line; with Geist's wide `0`,
+  `max-w-[56ch]` achieves this inside `max-w-3xl`), and verify zero horizontal
+  overflow down to `320px`.
 - **Single-line desktop navigation**: Keep the sticky header on one compact line
   with the site wordmark (`James Haworth`) carrying clearly stronger visual
   presence than the navigation links, and clean surface separation on scroll.
 
 ## 3. Colour & Theme Tokens
 
-- **Move beyond default shadcn blue/slate on redesign**: `app/globals.css`
-  currently uses stock shadcn/ui blue + slate HSL values. When refining the
-  palette, define intentional, cohesive semantic tokens in `:root` and `.dark`
-  mapped cleanly in `@theme`:
-  - Page background and subtle secondary surface
+- **Preserve the architectural stone & mineral ink palette**: `app/globals.css`
+  defines cohesive semantic tokens in `:root` and `.dark` mapped cleanly in
+  `@theme`:
+  - Page background and subtle secondary surface (warm paper/stone in light
+    mode, deep mineral charcoal in dark mode)
   - Primary ink and muted text (strictly `>= 4.5:1` WCAG AA contrast in **both**
     light and dark themes, verified by axe)
   - Hairline border token
-  - **One deliberate accent** (used consistently for links, focus rings, and the
-    primary CTA — never drift between separate `--primary`, `--link`, and
-    hardcoded `--color-accent-strong` blues)
-- **Avoid generic AI-design clichés**: Do not reach automatically for warm
+  - **One deliberate accent** (`--accent`, referenced by `--primary`, `--link`,
+    and `--ring` so links, focus rings, and primary CTAs never drift apart; keep
+    `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png`,
+    and `public/og.png` aligned with it)
+  - **Dark-mode print reset**: Keep `:root, .dark` light-ink resets and
+    `color-scheme: light !important` inside `@media print` so pages printed from
+    dark mode stay dark ink on white paper.
+- **Avoid generic AI-design clichés and stock defaults**: Do not regress to
+  default shadcn/ui blue/slate tokens, and do not reach for warm
   beige/terracotta or dark slate with neon purple glow unless explicitly
-  requested. Choose a restrained, architectural palette suited to a British
-  software engineer's editorial personal site (for example crisp paper/stone
-  neutrals with a deep ink or mineral accent, and a rich dark counterpart).
+  requested.
 
 ## 4. Typography Discipline
 
-- **At most 2 font families**: Use `Geist` (`--font-geist-sans`) across weights
-  as the primary face, and keep `Geist_Mono` (`--font-geist-mono`) strictly for
-  genuine code/technical identifiers — or drop monospace entirely where plain
-  sans + `tabular-nums` is cleaner. Never add a 3rd font family.
-- **Tabular numerals everywhere numbers align**: Apply `tabular-nums`
-  (`font-variant-numeric: tabular-nums`) to all dates (`07/2026 – Present`),
-  metrics (`155,000+`, `591,000`, `30%`), timestamps (`0:02`), image dimensions,
-  and footer dates.
+- **Single-family `Geist` (at most 2 families)**: The site uses self-hosted
+  `Geist` (`--font-geist-sans`) across weights without loading a separate
+  monospace font. Never add a 3rd font family, and only introduce a monospace
+  face if genuine code blocks require it.
+- **Tabular numerals everywhere numbers align**: `tabular-nums`
+  (`font-variant-numeric: tabular-nums`) is enabled on `body` so all dates
+  (`07/2026 – Present`), metrics (`155,000+`, `591,000`, `30%`), timestamps
+  (`0:02`), image dimensions, and footer dates align cleanly.
 - **Strict 3-size body scale**: Lock the body of every page to **at most 3 font
   sizes** (for example: Heading `text-xl` / `20px` or `text-lg` / `18px`, Body
   `text-base` / `16px`, Secondary/Meta `text-sm` / `14px`).
@@ -166,10 +170,10 @@ readiness, and CV parity while elevating visual clarity from top to bottom.
   (`150ms–200ms`, smooth ease-out such as `ease-out` or
   `cubic-bezier(0.22, 1, 0.36, 1)`). Avoid idle looping animations and keep
   scrolling native and immediate.
-- **Honour reduced motion**: Include a global
+- **Honour reduced motion**: Preserve the global
   `@media (prefers-reduced-motion: reduce)` rule in `app/globals.css` (and use
-  `motion-safe:` for transform motion like the York Wines play button) so
-  animations and transitions respect OS preferences.
+  `motion-safe:` for transform motion like the York Wines play button), covered
+  by the reduced-motion Playwright test in `tests/site.spec.ts`.
 
 ## 7. Pre-Delivery Verification Checklist
 
@@ -178,10 +182,10 @@ Before committing any UI change:
 - [ ] **Format & hierarchy**: No marketing hero banner; every `<h2>` uses
       sentence case and visually outweighs `<h3>`; zero eyebrow kickers,
       decorative pills/tags, nested cards, or `< 13px` text above the fold.
-- [ ] **Typography**: `<= 2` self-hosted `next/font` families; `<= 3` body font
-      sizes below `<h1>`; consistent body size across paragraphs and lists on
-      all routes; `tabular-nums` on all dates and figures; prose measure
-      `<= 65ch`.
+- [ ] **Typography**: `<= 2` self-hosted `next/font` families (currently
+      `Geist` only); `<= 3` body font sizes below `<h1>`; consistent body size
+      across paragraphs and lists on all routes; `tabular-nums` on all dates and
+      figures; prose measure `max-w-[56ch]` (~65–75 characters per line).
 - [ ] **Controls & colour**: At most one primary CTA button per section; clean
       typographic links for secondary destinations; unified accent token across
       all pages; `>= 4.5:1` contrast in both light and dark themes.

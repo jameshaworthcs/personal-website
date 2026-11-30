@@ -1,5 +1,29 @@
 # UI Craft Audit (`j-h.ai`)
 
+> **Status: Resolved (historical record).** The frontend craft pass described in
+> this audit was implemented on branch `demolab` (`f567fb9`, `8fa8db7`,
+> `d12174f`) with the following chosen forks, followed by a two-model council
+> review (GPT-6.2-Sol & Claude Opus 5.5), CV sync (`701015d`), and raster brand
+> asset updates:
+>
+> - **Fork A**: A1 — Architectural warm stone (`#fbfbf9` / `#f4f3f0` /
+>   `#161513`, dark `#111211`) with unified deep mineral Prussian blue /
+>   sky-cobalt `--accent` (`#245089` / `#89b8e6`).
+> - **Fork B**: B1 — Removed the opening 4-column `figures` strip on `/`.
+> - **Fork C**: C1 — Sole primary CTA (`Download CV (PDF)`) + grouped
+>   typographic links (`>= 44px` mobile tap targets).
+> - **Fork D**: D1 — Selected work unified on `divide-y border-y` hairline rows.
+> - **Fork E**: E1 — Single-family `Geist` + `tabular-nums` site-wide (`Geist_Mono`
+>   dropped).
+>
+> All P0, P1, and P2 items below — plus council findings (dark-mode `@media print`
+> token reset, dual-contrast lightbox Close focus ring, `12.5pt` printed `/cv`
+> section headings, `max-w-[56ch]` prose measure, `320×640` fold fit, aligned
+> `/work/[slug]` columns, and strengthened Playwright regression tests) — are
+> resolved. The original audit is retained below for historical reference.
+
+---
+
 Audit of `app/` and `components/` against
 [`.agents/skills/frontend-craft/SKILL.md`](../.agents/skills/frontend-craft/SKILL.md),
 prepared ahead of a focused frontend craft pass. No visual or user-facing
