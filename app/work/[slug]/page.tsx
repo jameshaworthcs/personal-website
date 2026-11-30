@@ -77,15 +77,15 @@ export default async function WorkPage({
           </Link>
         </p>
         <h1 className="text-4xl font-bold tracking-[-0.03em]">{item.title}</h1>
-        <p className="mt-4 mb-8 max-w-[65ch] text-base leading-relaxed text-muted-foreground">
+        <p className="mt-4 mb-8 max-w-[56ch] text-base leading-relaxed text-muted-foreground">
           {page.lede}
         </p>
 
-        <dl className="mb-6 grid border-y sm:grid-flow-col sm:auto-cols-fr">
+        <dl className="mb-6 grid gap-x-6 border-y sm:grid-flow-col sm:auto-cols-fr">
           {page.facts.map((fact, i) => (
             <div
               key={fact.label}
-              className={`py-3 sm:px-4 sm:first:pl-0 sm:last:pr-0 ${i > 0 ? 'border-t sm:border-t-0 sm:border-l' : ''}`}
+              className={`py-3 ${i > 0 ? 'border-t sm:border-t-0' : ''}`}
             >
               <dt className="text-sm text-muted-foreground">{fact.label}</dt>
               <dd className="mt-1 text-sm font-medium tabular-nums text-foreground [overflow-wrap:anywhere]">
@@ -96,22 +96,20 @@ export default async function WorkPage({
         </dl>
 
         <ul className="mb-10 flex flex-wrap gap-x-5 gap-y-2">
-          {item.links
-            .filter((link) => !link.href.startsWith('/work/'))
-            .map((link) => (
-              <li key={link.href}>
-                <A
-                  href={link.href}
-                  className="text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
-                >
-                  {link.label}
-                </A>
-              </li>
-            ))}
+          {item.links.map((link) => (
+            <li key={link.href}>
+              <A
+                href={link.href}
+                className="inline-flex items-center py-1.5 text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground sm:py-0.5"
+              >
+                {link.label}
+              </A>
+            </li>
+          ))}
         </ul>
 
         {page.figures && (
-          <ul className="mb-10 grid gap-4 sm:grid-cols-3">
+          <ul className="mb-10 grid gap-x-6 gap-y-4 sm:grid-flow-col sm:auto-cols-fr">
             {page.figures.map((figure) => (
               <li key={figure.label} className="border-t-2 border-link pt-3">
                 <span className="block text-xl font-semibold tabular-nums text-foreground">
@@ -133,13 +131,13 @@ export default async function WorkPage({
             {section.paragraphs?.map((paragraph) => (
               <p
                 key={paragraph}
-                className="mb-3 max-w-[65ch] text-base leading-relaxed"
+                className="mb-3 max-w-[56ch] text-base leading-relaxed"
               >
                 {paragraph}
               </p>
             ))}
             {section.bullets && (
-              <ul className="max-w-[65ch] list-disc space-y-1.5 pl-6 text-base leading-relaxed">
+              <ul className="max-w-[56ch] list-disc space-y-1.5 pl-6 text-base leading-relaxed">
                 {section.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}

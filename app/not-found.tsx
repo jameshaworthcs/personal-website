@@ -22,34 +22,33 @@ export default function NotFound() {
         className="grow flex items-center justify-center px-4 py-16"
       >
         <div className="w-full max-w-xl text-center">
-          <p className="mb-3 text-xl font-semibold tabular-nums text-link">
-            404
-          </p>
           <h1 className="mb-4 text-4xl font-bold tracking-[-0.03em]">
             Page not found
           </h1>
           <p className="mx-auto mb-8 max-w-[45ch] text-base leading-relaxed text-muted-foreground">
             This page doesn&apos;t exist. Try the home page, my work or my CV.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link
               href="/"
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary/90"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary/90"
             >
               Home page
             </Link>
-            <Link
-              href="/#work"
-              className="text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
-            >
-              Selected work
-            </Link>
-            <Link
-              href="/cv"
-              className="text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
-            >
-              CV
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+              <Link
+                href="/#work"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
+              >
+                Selected work
+              </Link>
+              <Link
+                href="/cv"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
+              >
+                CV
+              </Link>
+            </div>
           </div>
         </div>
       </main>

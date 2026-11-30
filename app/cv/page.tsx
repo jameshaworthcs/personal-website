@@ -34,8 +34,8 @@ function CvSection({
   children: React.ReactNode
 }) {
   return (
-    <section className="mb-7 break-inside-avoid-page">
-      <h2 className="mb-3 border-b border-foreground/60 pb-1 text-xl font-semibold tracking-tight print:text-[11pt] print:font-bold">
+    <section className="mb-7">
+      <h2 className="mb-3 border-b border-foreground/60 pb-1 text-xl font-semibold tracking-tight print:break-after-avoid print:text-[12.5pt] print:font-bold print:tracking-normal">
         {title}
       </h2>
       {children}
@@ -65,7 +65,7 @@ function Linked({ text }: { text: string }) {
 function Bullets({ items }: { items: string[] }) {
   if (items.length === 0) return null
   return (
-    <ul className="mt-1.5 list-disc space-y-1 pl-5 text-base leading-relaxed print:text-[10pt] print:leading-snug">
+    <ul className="mt-1.5 max-w-[56ch] list-disc space-y-1 pl-5 text-base leading-relaxed print:max-w-none print:text-[10pt] print:leading-snug">
       {items.map((item) => (
         <li key={item}>
           <Linked text={item} />
@@ -132,7 +132,7 @@ export default function CvPage() {
           <A
             href="/cv.pdf"
             download="James Haworth CV.pdf"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary/90"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary/90"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download CV (PDF)
@@ -161,7 +161,7 @@ export default function CvPage() {
                 </span>
               ))}
             </p>
-            <p className="mx-auto mt-3 max-w-[65ch] text-base leading-relaxed italic text-muted-foreground print:max-w-none print:text-[10pt] print:leading-snug print:text-inherit">
+            <p className="mx-auto mt-3 max-w-[56ch] text-base leading-relaxed italic text-muted-foreground print:max-w-none print:text-[10pt] print:leading-snug print:text-inherit">
               {profile.summary}
             </p>
           </header>
@@ -180,7 +180,7 @@ export default function CvPage() {
 
           <CvSection title="Projects">
             {cvProjects.map((project) => (
-              <div key={project.name} className="mb-4">
+              <div key={project.name} className="mb-4 break-inside-avoid">
                 <div className="flex flex-wrap justify-between gap-x-4 text-base">
                   <h3>
                     <span className="font-semibold print:font-bold">

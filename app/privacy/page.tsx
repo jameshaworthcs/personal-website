@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <h1 className="mb-8 text-4xl font-bold tracking-[-0.03em]">
             Privacy
           </h1>
-          <p className="max-w-[65ch]">
+          <p className="max-w-[56ch]">
             This site has no adverts and sets no cookies. I&apos;m James
             Haworth, and you can ask me anything about it at{' '}
             <A
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <h2 className="pt-4 text-xl font-semibold tracking-tight text-foreground">
             Visit counts
           </h2>
-          <p className="max-w-[65ch]">
+          <p className="max-w-[56ch]">
             I count visits with Plausible Analytics, which I host myself at
             analytics.cloud.jhaworth.ai, to see which pages are read. It sets no
             cookies, doesn&apos;t store IP addresses, and only gives me totals,
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           <h2 className="pt-4 text-xl font-semibold tracking-tight text-foreground">
             Hosting
           </h2>
-          <p className="max-w-[65ch]">
+          <p className="max-w-[56ch]">
             The site is hosted on GitHub Pages, and GitHub logs visitors&apos;
             IP addresses for security (
             <A
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
           <h2 className="pt-4 text-xl font-semibold tracking-tight text-foreground">
             Your settings
           </h2>
-          <p className="max-w-[65ch]">
+          <p className="max-w-[56ch]">
             If you pick a light or dark theme, or turn off visit counting, your
             browser keeps that choice on your device. Clearing this site&apos;s
             data removes it.

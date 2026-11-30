@@ -38,7 +38,7 @@ export function Experience() {
                 exp.company
               )}
             </p>
-            <p className="mt-3 max-w-[65ch] text-base leading-relaxed">
+            <p className="mt-3 max-w-[56ch] text-base leading-relaxed">
               {exp.description}
             </p>
             {exp.links && (
@@ -47,7 +47,7 @@ export function Experience() {
                   <li key={link.href}>
                     <A
                       href={link.href}
-                      className="text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
+                      className="inline-flex items-center py-1.5 text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground sm:py-0.5"
                     >
                       {link.label}
                     </A>
@@ -63,7 +63,7 @@ export function Experience() {
       <h3 className="mt-8 mb-3 text-base font-semibold text-foreground">
         Earlier
       </h3>
-      <ul className="max-w-[65ch] space-y-2 text-base leading-relaxed text-muted-foreground">
+      <ul className="max-w-[56ch] space-y-2 text-base leading-relaxed text-muted-foreground">
         {earlier.map((role) => (
           <li key={role.company}>
             <span className="font-medium text-foreground">{role.title}</span>,{' '}

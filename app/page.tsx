@@ -15,7 +15,10 @@ import { work } from '@/content/work'
 import { lastUpdated } from '@/lib/last-updated'
 
 const actionLinkClass =
-  'text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground'
+  'inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground'
+
+const rowLinkClass =
+  'inline-flex items-center py-1.5 text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground sm:py-0.5'
 
 function structuredData() {
   return {
@@ -43,89 +46,84 @@ export default function Home() {
       <SiteHeader />
 
       <main id="main" className="mx-auto w-full max-w-3xl grow px-4">
-        <section className="grid gap-8 pt-12 pb-14 sm:grid-cols-[1fr_120px] sm:pt-16 sm:pb-16">
+        <section className="grid gap-8 pt-8 pb-12 sm:grid-cols-[1fr_120px] sm:pt-16 sm:pb-16">
           <div>
-            <div className="mb-6 flex items-center gap-4 max-[379px]:gap-3">
+            <div className="mb-5 flex items-center gap-4 max-[379px]:gap-3 sm:mb-6">
               <Avatar alt={profile.name} />
               <div>
-                <h1 className="text-4xl font-bold tracking-[-0.03em] max-[379px]:text-[2.125rem] sm:text-5xl">
+                <h1 className="text-4xl font-bold tracking-[-0.03em] max-[379px]:text-[2.125rem] max-[359px]:text-[1.875rem] sm:text-5xl">
                   {profile.name}
                 </h1>
-                <p className="mt-1.5 text-xl text-muted-foreground">
+                <p className="mt-1 text-xl text-muted-foreground sm:mt-1.5">
                   {profile.role}
                 </p>
               </div>
             </div>
-            <p className="mb-4 max-w-[65ch] text-base leading-relaxed">
+            <p className="mb-3.5 max-w-[56ch] text-base leading-relaxed sm:mb-4">
               {profile.lede}
             </p>
-            <p className="mb-7 max-w-[65ch] text-base leading-relaxed">
+            <p className="mb-5 max-w-[56ch] text-base leading-relaxed sm:mb-7">
               {profile.target}
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <A
                 href="/cv.pdf"
                 download="James Haworth CV.pdf"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary/90"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary/90 print:hidden"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download CV (PDF)
               </A>
-              <A href={`mailto:${profile.email}`} className={actionLinkClass}>
-                {profile.email}
-              </A>
-              <A href={profile.linkedin} className={actionLinkClass}>
-                LinkedIn
-              </A>
-              <A href={profile.github} className={actionLinkClass}>
-                GitHub
-              </A>
+              <div className="flex w-full flex-wrap items-center gap-x-5 gap-y-1 sm:w-auto">
+                <A href={`mailto:${profile.email}`} className={actionLinkClass}>
+                  {profile.email}
+                </A>
+                <A href={profile.linkedin} className={actionLinkClass}>
+                  LinkedIn
+                </A>
+                <A href={profile.github} className={actionLinkClass}>
+                  GitHub
+                </A>
+              </div>
             </div>
           </div>
           <Photo alt={profile.name} />
         </section>
 
         <Section id="work" title="Selected work">
-          <ol className="divide-y border-y">
-            {work.map((item) => {
-              const secondaryLinks = item.page
-                ? item.links.filter(
-                    (link) => link.href !== `/work/${item.page?.slug}`
-                  )
-                : item.links
-              return (
-                <li key={item.title} className="py-5">
-                  <h3 className="text-base font-semibold text-foreground">
-                    {item.page ? (
-                      <Link
-                        href={`/work/${item.page.slug}`}
-                        className="underline decoration-muted-foreground/50 underline-offset-4 transition-colors duration-150 ease-out hover:text-link hover:decoration-link"
-                      >
-                        {item.title}
-                      </Link>
-                    ) : (
-                      item.title
-                    )}
-                  </h3>
-                  <p className="mt-1.5 mb-3 max-w-[65ch] text-base leading-relaxed text-muted-foreground">
-                    {item.summary}
-                  </p>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                    <ul className="flex flex-wrap gap-x-5 gap-y-1">
-                      {secondaryLinks.map((link) => (
-                        <li key={link.href}>
-                          <A href={link.href} className={actionLinkClass}>
-                            {link.label}
-                          </A>
-                        </li>
-                      ))}
-                    </ul>
-                    <Tags tags={item.tags} />
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
+          <ul className="divide-y border-y">
+            {work.map((item) => (
+              <li key={item.title} className="py-5">
+                <h3 className="text-base font-semibold text-foreground">
+                  {item.page ? (
+                    <Link
+                      href={`/work/${item.page.slug}`}
+                      className="inline-flex items-center py-1 text-link underline decoration-link underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground hover:decoration-current sm:py-0"
+                    >
+                      {item.title}
+                    </Link>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
+                <p className="mt-1.5 mb-3 max-w-[56ch] text-base leading-relaxed text-muted-foreground">
+                  {item.summary}
+                </p>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                  <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                    {item.links.map((link) => (
+                      <li key={link.href}>
+                        <A href={link.href} className={rowLinkClass}>
+                          {link.label}
+                        </A>
+                      </li>
+                    ))}
+                  </ul>
+                  <Tags tags={item.tags} />
+                </div>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section id="experience" title="Experience">
@@ -143,7 +141,7 @@ export default function Home() {
                 <dt className="text-base font-semibold text-foreground">
                   {skill.group}
                 </dt>
-                <dd className="mb-2 max-w-[65ch] text-base leading-relaxed text-muted-foreground sm:mb-0">
+                <dd className="mb-2 max-w-[56ch] text-base leading-relaxed text-muted-foreground sm:mb-0">
                   {skill.items}
                 </dd>
               </div>
@@ -152,7 +150,7 @@ export default function Home() {
         </Section>
 
         <Section id="contact" title="Contact">
-          <p className="mb-4 max-w-[65ch] text-base leading-relaxed">
+          <p className="mb-4 max-w-[56ch] text-base leading-relaxed">
             Email is quickest:{' '}
             <A
               href={`mailto:${profile.email}`}
@@ -176,7 +174,7 @@ export default function Home() {
             </A>
             .
           </p>
-          <p className="max-w-[65ch] text-base leading-relaxed text-muted-foreground">
+          <p className="max-w-[56ch] text-base leading-relaxed text-muted-foreground">
             My CV is on{' '}
             <Link
               href="/cv"

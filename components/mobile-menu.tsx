@@ -22,7 +22,7 @@ export function MobileMenu() {
             <Link
               href={link.href}
               onClick={() => details.current?.removeAttribute('open')}
-              className="block rounded-md px-3 py-2 text-sm transition-colors duration-150 ease-out hover:bg-muted"
+              className="block rounded-md px-3 py-3 text-sm transition-colors duration-150 ease-out hover:bg-muted"
             >
               {link.label}
             </Link>

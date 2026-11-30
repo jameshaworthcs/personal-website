@@ -14,7 +14,7 @@ export interface WorkSection {
 
 export interface Work {
   title: string
-  // One or two sentences for the home page card
+  // One or two sentences for the home page list
   summary: string
   tags: string[]
   links: WorkLink[]
@@ -40,10 +40,7 @@ export const work: Work[] = [
     summary:
       'An open-source, local-first personal finance tracker for the UK. Statements, CSV exports and screenshots go in; Git-versioned JSON comes out.',
     tags: ['TypeScript', 'React', 'Hono', 'llama.cpp'],
-    links: [
-      { label: 'Project page', href: '/work/counting-house' },
-      { label: 'Code', href: countingHouseRepo },
-    ],
+    links: [{ label: 'Code', href: countingHouseRepo }],
     page: {
       slug: 'counting-house',
       description:
@@ -80,10 +77,7 @@ export const work: Work[] = [
     summary:
       'A TypeScript/PostgreSQL platform in place of MediaWiki, PHP and Python bots. All 591,000 historical revisions migrated with zero data loss; live since 09/2026.',
     tags: ['TypeScript', 'PostgreSQL', 'Go'],
-    links: [
-      { label: 'Project page', href: '/work/verified-handles' },
-      { label: 'verifiedhandles.org', href: verifiedHandles },
-    ],
+    links: [{ label: 'verifiedhandles.org', href: verifiedHandles }],
     page: {
       slug: 'verified-handles',
       description:
@@ -172,7 +166,6 @@ export const work: Work[] = [
       "For running Verified Handles with AI agents: writes are dry runs by default, destructive changes need confirmation, an agent never acts above its user's role, and every write is audited.",
     tags: ['Model Context Protocol'],
     links: [
-      { label: 'Project page', href: '/work/verified-handles-mcp' },
       { label: 'Code', href: mcpRepo },
       { label: 'Docs', href: mcpDocs },
     ],

@@ -35,13 +35,13 @@ export default function YorkWinesPage() {
         <h1 className="text-4xl font-bold tracking-[-0.03em]">
           York Wines: the owner on my work
         </h1>
-        <p className="mt-4 mb-8 max-w-[65ch] text-base leading-relaxed text-muted-foreground tabular-nums">
+        <p className="mt-4 mb-8 max-w-[56ch] text-base leading-relaxed text-muted-foreground tabular-nums">
           I worked at York Wines as Web Development Intern (03/2024 – 06/2024),
           then Website/SEO Strategist (06/2024 – 05/2025).
         </p>
 
         <YorkWinesPlayer src={video} />
-        <p className="mt-2 text-sm text-muted-foreground tabular-nums">
+        <p className="mt-2 max-w-[56ch] text-sm text-muted-foreground tabular-nums">
           43 seconds, with captions. Filmed in July 2024 by Paul Richardson (
           <A
             href="https://instagram.com/ambientcinema"
@@ -77,7 +77,7 @@ export default function YorkWinesPage() {
             </span>
           </li>
         </ul>
-        <p className="mb-10 max-w-[65ch] text-base leading-relaxed">
+        <p className="mb-10 max-w-[56ch] text-base leading-relaxed">
           Through SEO, site integrations and UX work, measured in Google
           Analytics and the shop&apos;s own metrics while I worked there. York
           Wines offered me a contract after my internship, then an extension.
@@ -85,7 +85,7 @@ export default function YorkWinesPage() {
 
         <section
           aria-labelledby="transcript-heading"
-          className="max-w-[65ch] text-base leading-relaxed [&_p]:mb-3"
+          className="max-w-[56ch] text-base leading-relaxed [&_p]:mb-3"
         >
           <h2
             id="transcript-heading"
