@@ -168,7 +168,7 @@ export const cvProjects = [
       href: 'https://github.com/jameshaworthcs/countinghouse',
     },
     bullets: [
-      'Open-source, local-first UK personal finance tracker: bank statements, CSV exports and screenshots go in; validated, Git-versioned data comes out (spending, tax year, projections)',
+      "Open-source, local-first UK personal finance tracker: bank statements, CSV exports and screenshots go in; validated, Git-versioned data comes out (spending, investment returns, tax year, projections); a live feed reads holdings from Trading 212's API",
       'Built a field-level eval of its import pipeline on 40 synthetic CSV exports, PDF statements and phone screenshots: fully local on llama.cpp (Qwen3.6-35B-A3B), it reads 99.3% of 2,614 fields correctly',
     ],
   },
