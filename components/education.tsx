@@ -7,16 +7,18 @@ export function Education() {
         {schools.map((school) => (
           <li key={school.name} className="py-5">
             <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 className="text-lg font-semibold">{school.name}</h3>
-              <p className="font-mono text-sm whitespace-nowrap text-muted-foreground">
+              <h3 className="text-base font-semibold text-foreground">
+                {school.name}
+              </h3>
+              <p className="text-sm tabular-nums whitespace-nowrap text-muted-foreground">
                 {school.period}
               </p>
             </div>
-            <p className="text-muted-foreground">
+            <p className="mt-0.5 text-sm text-muted-foreground">
               {school.course} · {school.place}
             </p>
             {school.details.length > 0 && (
-              <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed">
+              <ul className="mt-3 max-w-[65ch] list-disc space-y-1.5 pl-5 text-base leading-relaxed">
                 {school.details.map((detail) => (
                   <li key={detail}>{detail}</li>
                 ))}
@@ -26,8 +28,10 @@ export function Education() {
         ))}
       </ol>
 
-      <h3 className="mt-8 mb-3 font-semibold">Residential programmes</h3>
-      <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+      <h3 className="mt-8 mb-3 text-base font-semibold text-foreground">
+        Residential programmes
+      </h3>
+      <ul className="max-w-[65ch] list-disc space-y-1.5 pl-5 text-base leading-relaxed text-muted-foreground">
         {residentials.map((item) => (
           <li key={item}>{item}</li>
         ))}

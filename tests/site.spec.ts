@@ -305,3 +305,39 @@ test('stylesheets avoid transition: all and pages self-host fonts', async ({
     expect(externalFontLinks, route).toEqual([])
   }
 })
+
+test('prefers-reduced-motion collapses transitions on interactive controls', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+
+  const controls = [
+    page.getByRole('link', { name: 'Download CV (PDF)' }),
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', {
+      name: 'CV',
+      exact: true,
+    }),
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', {
+      name: 'James Haworth',
+    }),
+  ]
+
+  for (const control of controls) {
+    await expect(control).toBeVisible()
+    const durations = await control.evaluate((el) =>
+      getComputedStyle(el)
+        .transitionDuration.split(',')
+        .map((d) => {
+          const trimmed = d.trim()
+          return trimmed.endsWith('ms')
+            ? parseFloat(trimmed) / 1000
+            : parseFloat(trimmed)
+        })
+    )
+    expect(durations.length).toBeGreaterThan(0)
+    for (const seconds of durations) {
+      expect(seconds).toBeLessThanOrEqual(0.01)
+    }
+  }
+})

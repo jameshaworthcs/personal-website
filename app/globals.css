@@ -4,7 +4,6 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @theme {
@@ -19,10 +18,8 @@
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-border: hsl(var(--border));
   --color-ring: hsl(var(--ring));
-  /* links and dates: at least 4.5:1 on the page background in both themes */
+  /* Unified mineral accent for links, focus rings, and primary CTAs (>= 7.8:1 in both themes) */
   --color-link: hsl(var(--link));
-  /* the logo tile, white text on it in both themes */
-  --color-accent-strong: hsl(224 76% 48%);
 
   --radius-lg: 0.5rem;
   --radius-md: calc(0.5rem - 2px);
@@ -31,33 +28,33 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 40%;
-    --border: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --link: 224 76% 48%;
+    --background: 48 20% 98%;
+    --foreground: 40 6% 8%;
+    --card: 45 16% 95%;
+    --primary: 214 58% 34%;
+    --primary-foreground: 48 20% 98%;
+    --secondary: 45 14% 93%;
+    --secondary-foreground: 40 6% 8%;
+    --muted: 45 14% 93%;
+    --muted-foreground: 40 5% 36%;
+    --border: 42 10% 85%;
+    --ring: 214 58% 34%;
+    --link: 214 58% 34%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 70%;
-    --border: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
-    --link: 217 92% 72%;
+    --background: 120 3% 7%;
+    --foreground: 45 14% 93%;
+    --card: 120 3% 10%;
+    --primary: 210 65% 72%;
+    --primary-foreground: 120 3% 7%;
+    --secondary: 40 4% 15%;
+    --secondary-foreground: 45 14% 93%;
+    --muted: 40 4% 15%;
+    --muted-foreground: 42 6% 65%;
+    --border: 40 4% 20%;
+    --ring: 210 65% 72%;
+    --link: 210 65% 72%;
   }
 
   * {
@@ -73,6 +70,21 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+  :where(a, button, summary):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

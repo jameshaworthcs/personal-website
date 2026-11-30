@@ -86,7 +86,7 @@ function useLightbox(alt: string) {
       <button
         type="button"
         onClick={() => dialogRef.current?.close()}
-        className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80"
+        className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white transition-colors duration-150 ease-out hover:bg-black/80"
       >
         <X className="h-5 w-5" aria-hidden="true" />
         <span className="sr-only">Close</span>
@@ -132,7 +132,7 @@ export function Photo({ alt }: { alt: string }) {
             className="h-auto w-full rounded-xl border"
           />
         </picture>
-        <span className="absolute right-1.5 bottom-1.5 grid h-6 w-6 place-items-center rounded-md bg-black/50 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="absolute right-1.5 bottom-1.5 grid h-6 w-6 place-items-center rounded-md bg-black/50 text-white opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
           <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
         <span className="sr-only">View full size</span>
@@ -178,7 +178,7 @@ export function Avatar({ alt }: { alt: string }) {
             className="h-18 w-18 rounded-full border max-[379px]:h-14 max-[379px]:w-14"
           />
         </picture>
-        <span className="absolute -right-0.5 -bottom-0.5 grid h-6 w-6 place-items-center rounded-full border-2 border-background bg-black/70 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="absolute -right-0.5 -bottom-0.5 grid h-6 w-6 place-items-center rounded-full border-2 border-background bg-black/70 text-white opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
           <Maximize2 className="h-3 w-3" aria-hidden="true" />
         </span>
         <span className="sr-only">View full size</span>

@@ -35,7 +35,7 @@ function CvSection({
 }) {
   return (
     <section className="mb-7 break-inside-avoid-page">
-      <h2 className="mb-3 border-b border-foreground/60 pb-1 text-lg font-bold">
+      <h2 className="mb-3 border-b border-foreground/60 pb-1 text-xl font-semibold tracking-tight print:text-[11pt] print:font-bold">
         {title}
       </h2>
       {children}
@@ -51,7 +51,10 @@ function Linked({ text }: { text: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <A href={cvLinks[label]} className="underline">
+      <A
+        href={cvLinks[label]}
+        className="underline underline-offset-4 transition-colors duration-150 ease-out hover:text-link"
+      >
         {label}
       </A>
       <Linked text={text.slice(at + label.length)} />
@@ -62,7 +65,7 @@ function Linked({ text }: { text: string }) {
 function Bullets({ items }: { items: string[] }) {
   if (items.length === 0) return null
   return (
-    <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[15px] leading-snug print:text-[10pt]">
+    <ul className="mt-1.5 list-disc space-y-1 pl-5 text-base leading-relaxed print:text-[10pt] print:leading-snug">
       {items.map((item) => (
         <li key={item}>
           <Linked text={item} />
@@ -76,15 +79,17 @@ function Entry({ entry }: { entry: CvEntry }) {
   return (
     <div className="mb-4 break-inside-avoid">
       <div className="flex justify-between gap-4">
-        <h3 className="font-bold">{entry.organisation}</h3>
-        <span className="shrink-0">{entry.place}</span>
+        <h3 className="text-base font-semibold print:font-bold">
+          {entry.organisation}
+        </h3>
+        <span className="shrink-0 text-base">{entry.place}</span>
       </div>
       {entry.roles.map((role) => (
         <div key={role.title}>
-          <div className="flex justify-between gap-4 italic">
+          <div className="flex justify-between gap-4 text-base italic">
             <span>{role.title}</span>
             {/* Two date ranges wrap at the comma on narrow screens */}
-            <span className="text-right">
+            <span className="text-right tabular-nums">
               {role.period.split(', ').map((range, j, ranges) => (
                 <Fragment key={range}>
                   {j > 0 && ' '}
@@ -121,11 +126,13 @@ export default function CvPage() {
         className="mx-auto w-full max-w-3xl grow px-4 pt-10 pb-16 print:max-w-none print:p-0"
       >
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
-          <p className="text-muted-foreground">The same CV as the PDF.</p>
+          <p className="text-sm text-muted-foreground">
+            The same CV as the PDF.
+          </p>
           <A
             href="/cv.pdf"
             download="James Haworth CV.pdf"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-4 py-2.5 font-medium text-white hover:bg-accent-strong/90"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary/90"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download CV (PDF)
@@ -134,22 +141,29 @@ export default function CvPage() {
 
         <article className="[overflow-wrap:anywhere]">
           <header className="mb-6 text-center">
-            <h1 className="text-4xl font-bold">{profile.name}</h1>
-            <p className="mt-1">
+            <h1 className="text-4xl font-bold tracking-[-0.03em] print:tracking-normal">
+              {profile.name}
+            </h1>
+            <p className="mt-1 text-base tabular-nums">
               {profile.role} | Available {profile.available} |{' '}
               {profile.location}
             </p>
-            <p className="mt-1 text-[15px]">
+            <p className="mt-1 text-sm">
               {contacts.map((contact, i) => (
                 <span key={contact.href}>
                   {i > 0 && ' | '}
-                  <A href={contact.href} className="underline">
+                  <A
+                    href={contact.href}
+                    className="underline underline-offset-4 transition-colors duration-150 ease-out hover:text-link"
+                  >
                     {contact.label}
                   </A>
                 </span>
               ))}
             </p>
-            <p className="mt-3 text-[15px] italic">{profile.summary}</p>
+            <p className="mx-auto mt-3 max-w-[65ch] text-base leading-relaxed italic text-muted-foreground print:max-w-none print:text-[10pt] print:leading-snug print:text-inherit">
+              {profile.summary}
+            </p>
           </header>
 
           <CvSection title="Education">
@@ -167,12 +181,17 @@ export default function CvPage() {
           <CvSection title="Projects">
             {cvProjects.map((project) => (
               <div key={project.name} className="mb-4">
-                <div className="flex flex-wrap justify-between gap-x-4">
+                <div className="flex flex-wrap justify-between gap-x-4 text-base">
                   <h3>
-                    <span className="font-bold">{project.name}</span> |{' '}
-                    <span className="italic">{project.stack}</span>
+                    <span className="font-semibold print:font-bold">
+                      {project.name}
+                    </span>{' '}
+                    | <span className="italic">{project.stack}</span>
                   </h3>
-                  <A href={project.link.href} className="underline">
+                  <A
+                    href={project.link.href}
+                    className="underline underline-offset-4 transition-colors duration-150 ease-out hover:text-link"
+                  >
                     {project.link.label}
                   </A>
                 </div>
@@ -182,10 +201,12 @@ export default function CvPage() {
           </CvSection>
 
           <CvSection title="Technical Skills">
-            <dl className="space-y-1 text-[15px] print:text-[10pt]">
+            <dl className="space-y-1.5 text-base leading-relaxed print:space-y-1 print:text-[10pt] print:leading-snug">
               {skills.map((skill) => (
                 <div key={skill.group}>
-                  <dt className="inline font-bold">{skill.group}: </dt>
+                  <dt className="inline font-semibold print:font-bold">
+                    {skill.group}:{' '}
+                  </dt>
                   <dd className="inline">{skill.items}</dd>
                 </div>
               ))}
@@ -193,25 +214,29 @@ export default function CvPage() {
           </CvSection>
 
           <CvSection title="Courses & Awards">
-            {cvCertificates.map((certificate) => (
-              <div
-                key={certificate.name}
-                className="flex justify-between gap-4 text-[15px] print:text-[10pt]"
-              >
-                <span>
-                  <span className="font-bold">{certificate.name}</span>
-                  {certificate.issuer && (
-                    <>
-                      {' '}
-                      | <span className="italic">{certificate.issuer}</span>
-                    </>
-                  )}
-                </span>
-                <span className="shrink-0 whitespace-nowrap">
-                  {certificate.date}
-                </span>
-              </div>
-            ))}
+            <div className="space-y-1 print:space-y-0.5">
+              {cvCertificates.map((certificate) => (
+                <div
+                  key={certificate.name}
+                  className="flex justify-between gap-4 text-base leading-relaxed print:text-[10pt] print:leading-snug"
+                >
+                  <span>
+                    <span className="font-semibold print:font-bold">
+                      {certificate.name}
+                    </span>
+                    {certificate.issuer && (
+                      <>
+                        {' '}
+                        | <span className="italic">{certificate.issuer}</span>
+                      </>
+                    )}
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap tabular-nums">
+                    {certificate.date}
+                  </span>
+                </div>
+              ))}
+            </div>
             <Bullets items={cvActivities} />
           </CvSection>
         </article>

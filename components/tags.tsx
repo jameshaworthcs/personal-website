@@ -9,10 +9,15 @@ export function Tags({
   return (
     <ul
       aria-label="Skills"
-      className={`flex flex-wrap gap-x-3 gap-y-1 font-mono text-[13px] text-muted-foreground ${className}`}
+      className={`flex flex-wrap items-center gap-y-1 text-sm text-muted-foreground ${className}`}
     >
       {tags.map((tag) => (
-        <li key={tag}>{tag}</li>
+        <li
+          key={tag}
+          className="after:mx-2 after:text-muted-foreground after:content-['·'] last:after:content-none"
+        >
+          {tag}
+        </li>
       ))}
     </ul>
   )

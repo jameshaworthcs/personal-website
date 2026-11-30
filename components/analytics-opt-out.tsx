@@ -40,8 +40,8 @@ export function AnalyticsOptOut() {
   }
 
   return (
-    <div className="rounded-lg border bg-card p-5">
-      <p role="status" className="mb-4">
+    <div className="max-w-[65ch] rounded-lg border bg-card p-5">
+      <p role="status" className="mb-4 text-base">
         {optedOut === null
           ? 'Checking this browser’s setting…'
           : optedOut
@@ -52,7 +52,7 @@ export function AnalyticsOptOut() {
         type="button"
         onClick={toggle}
         disabled={optedOut === null}
-        className="bg-primary text-primary-foreground hover:bg-primary/90 px-5 py-2 rounded-lg font-medium transition-colors disabled:opacity-50"
+        className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary/90 disabled:opacity-50"
       >
         {optedOut ? 'Count my visits again' : 'Stop counting my visits'}
       </button>
