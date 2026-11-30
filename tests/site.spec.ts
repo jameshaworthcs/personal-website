@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { isFollowed } from '../lib/links'
@@ -282,4 +284,24 @@ test('the full-size hint shows on hover or keyboard focus only', async ({
   await page.keyboard.press('Shift+Tab')
   await page.keyboard.press('Tab')
   await expect.poll(opacity).toBe(1)
+})
+
+test('stylesheets avoid transition: all and pages self-host fonts', async ({
+  page,
+}) => {
+  const css = await readFile(
+    path.resolve(__dirname, '../app/globals.css'),
+    'utf8'
+  )
+  expect(css).not.toMatch(/transition\s*:\s*all\b/i)
+
+  for (const route of pages.slice(0, -1)) {
+    await page.goto(route)
+    const externalFontLinks = await page.$$eval('link[href]', (links) =>
+      links
+        .map((link) => link.getAttribute('href') ?? '')
+        .filter((href) => /fonts\.(googleapis|gstatic)\.com/i.test(href))
+    )
+    expect(externalFontLinks, route).toEqual([])
+  }
 })
