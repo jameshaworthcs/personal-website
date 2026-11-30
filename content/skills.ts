@@ -20,7 +20,8 @@ export const skills = [
   },
   {
     group: 'Cloud & Monitoring',
-    items: 'Google Cloud, Prometheus, Grafana, Loki',
+    items:
+      'AWS (EC2, S3, SES, Route 53, CloudFront), Google Cloud, Prometheus, Grafana, Loki',
   },
   {
     group: 'Automotive',

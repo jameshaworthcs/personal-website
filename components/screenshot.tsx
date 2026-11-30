@@ -42,9 +42,12 @@ export function Screenshot({
           />
         </picture>
       </div>
-      <figcaption className="mt-2 text-sm text-muted-foreground">
+      <figcaption className="mt-2 text-sm tabular-nums text-muted-foreground">
         {caption}{' '}
-        <A href={full} className="underline underline-offset-4">
+        <A
+          href={full}
+          className="underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
+        >
           Full size ({shot.width} × {shot.height})
         </A>
       </figcaption>

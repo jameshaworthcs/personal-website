@@ -9,10 +9,20 @@ export function Tags({
   return (
     <ul
       aria-label="Skills"
-      className={`flex flex-wrap gap-x-3 gap-y-1 font-mono text-[13px] text-muted-foreground ${className}`}
+      className={`flex flex-wrap items-center gap-y-1 text-sm text-muted-foreground ${className}`}
     >
-      {tags.map((tag) => (
-        <li key={tag}>{tag}</li>
+      {tags.map((tag, i) => (
+        <li key={tag} className="inline-flex items-center">
+          {i > 0 && (
+            <span
+              aria-hidden="true"
+              className="mx-2 select-none text-muted-foreground"
+            >
+              ·
+            </span>
+          )}
+          {tag}
+        </li>
       ))}
     </ul>
   )

@@ -68,53 +68,54 @@ export default async function WorkPage({
         id="main"
         className="mx-auto w-full max-w-3xl grow px-4 pt-10 pb-16"
       >
-        <p className="mb-3 font-mono text-sm text-muted-foreground">
-          <Link href="/#work" className="hover:text-foreground">
+        <p className="mb-3 text-sm text-muted-foreground">
+          <Link
+            href="/#work"
+            className="transition-colors duration-150 ease-out hover:text-foreground"
+          >
             ← Selected work
           </Link>
         </p>
-        <h1 className="text-4xl font-bold tracking-tight">{item.title}</h1>
-        <p className="mt-4 mb-8 text-lg leading-relaxed text-muted-foreground">
+        <h1 className="text-4xl font-bold tracking-[-0.03em]">{item.title}</h1>
+        <p className="mt-4 mb-8 max-w-[56ch] text-base leading-relaxed text-muted-foreground">
           {page.lede}
         </p>
 
-        <dl className="mb-6 grid overflow-hidden rounded-xl border sm:grid-flow-col sm:auto-cols-fr">
+        <dl className="mb-6 grid gap-x-6 border-y sm:grid-flow-col sm:auto-cols-fr">
           {page.facts.map((fact, i) => (
             <div
               key={fact.label}
-              className={`px-4 py-3 ${i > 0 ? 'border-t sm:border-t-0 sm:border-l' : ''}`}
+              className={`py-3 ${i > 0 ? 'border-t sm:border-t-0' : ''}`}
             >
-              <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                {fact.label}
-              </dt>
-              <dd className="mt-1">{fact.value}</dd>
+              <dt className="text-sm text-muted-foreground">{fact.label}</dt>
+              <dd className="mt-1 text-sm font-medium tabular-nums text-foreground [overflow-wrap:anywhere]">
+                {fact.value}
+              </dd>
             </div>
           ))}
         </dl>
 
-        <ul className="mb-10 flex flex-wrap gap-2.5">
-          {item.links
-            .filter((link) => !link.href.startsWith('/work/'))
-            .map((link) => (
-              <li key={link.href}>
-                <A
-                  href={link.href}
-                  className="inline-flex rounded-lg border px-4 py-2.5 font-medium hover:bg-muted"
-                >
-                  {link.label}
-                </A>
-              </li>
-            ))}
+        <ul className="mb-10 flex flex-wrap gap-x-5 gap-y-2">
+          {item.links.map((link) => (
+            <li key={link.href}>
+              <A
+                href={link.href}
+                className="inline-flex items-center py-1.5 text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground sm:py-0.5"
+              >
+                {link.label}
+              </A>
+            </li>
+          ))}
         </ul>
 
         {page.figures && (
-          <ul className="mb-10 grid gap-4 sm:grid-cols-3">
+          <ul className="mb-10 grid gap-x-6 gap-y-4 sm:grid-flow-col sm:auto-cols-fr">
             {page.figures.map((figure) => (
               <li key={figure.label} className="border-t-2 border-link pt-3">
-                <span className="block text-2xl font-semibold">
+                <span className="block text-xl font-semibold tabular-nums text-foreground">
                   {figure.value}
                 </span>
-                <span className="text-sm text-muted-foreground">
+                <span className="mt-0.5 block text-sm text-muted-foreground">
                   {figure.label}
                 </span>
               </li>
@@ -124,14 +125,19 @@ export default async function WorkPage({
 
         {page.sections.map((section) => (
           <section key={section.heading} className="mb-8">
-            <h2 className="mb-3 text-2xl font-semibold">{section.heading}</h2>
+            <h2 className="mb-3 text-xl font-semibold tracking-tight text-foreground">
+              {section.heading}
+            </h2>
             {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph} className="mb-3 text-lg leading-relaxed">
+              <p
+                key={paragraph}
+                className="mb-3 max-w-[56ch] text-base leading-relaxed"
+              >
                 {paragraph}
               </p>
             ))}
             {section.bullets && (
-              <ul className="list-disc space-y-1.5 pl-6 text-lg leading-relaxed">
+              <ul className="max-w-[56ch] list-disc space-y-1.5 pl-6 text-base leading-relaxed">
                 {section.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}

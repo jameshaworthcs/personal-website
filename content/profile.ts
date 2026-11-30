@@ -18,26 +18,3 @@ export const profile = {
   description:
     'Final-year Computer Science with AI student at the University of York, graduating 06/2027. Placement year at ETAS (Bosch Group); founder of Verified Handles. Looking for a graduate software engineering role.',
 }
-
-export const figures = [
-  {
-    value: '155,000+',
-    label: 'public figures and organisations on Verified Handles',
-    href: 'https://verifiedhandles.org',
-  },
-  {
-    value: '591,000',
-    label: 'revisions migrated in the 2026 rebuild, zero data loss',
-    href: '/work/verified-handles',
-  },
-  {
-    value: '170+',
-    label: 'support tickets resolved at ETAS',
-    href: '#experience',
-  },
-  {
-    value: '30%',
-    label: 'growth in York Wines online shop sales',
-    href: '/york-wines',
-  },
-]

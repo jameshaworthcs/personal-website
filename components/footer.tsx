@@ -1,19 +1,23 @@
 import Link from 'next/link'
+import { A } from '@/components/a'
 import { lastUpdated, monthYear } from '@/lib/last-updated'
 
 export function Footer() {
   return (
     <footer className="border-t print:hidden">
       <div className="mx-auto flex max-w-3xl flex-col gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:justify-between">
-        <p>Updated {monthYear(lastUpdated())}</p>
+        <p className="tabular-nums">Updated {monthYear(lastUpdated())}</p>
         <p className="flex gap-5">
-          <Link
+          <A
             href="https://github.com/jameshaworthcs/personal-website"
-            className="hover:text-foreground"
+            className="transition-colors duration-150 ease-out hover:text-foreground"
           >
             Source code
-          </Link>
-          <Link href="/privacy" className="hover:text-foreground">
+          </A>
+          <Link
+            href="/privacy"
+            className="transition-colors duration-150 ease-out hover:text-foreground"
+          >
             Privacy
           </Link>
         </p>

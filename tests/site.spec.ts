@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { isFollowed } from '../lib/links'
@@ -282,4 +284,159 @@ test('the full-size hint shows on hover or keyboard focus only', async ({
   await page.keyboard.press('Shift+Tab')
   await page.keyboard.press('Tab')
   await expect.poll(opacity).toBe(1)
+})
+
+test('stylesheets avoid transition: all and pages self-host fonts', async ({
+  page,
+}) => {
+  const css = await readFile(
+    path.resolve(__dirname, '../app/globals.css'),
+    'utf8'
+  )
+  expect(css).not.toMatch(/transition\s*:\s*all\b/i)
+
+  for (const route of pages.slice(0, -1)) {
+    await page.goto(route)
+    const externalFontLinks = await page.$$eval('link[href]', (links) =>
+      links
+        .map((link) => link.getAttribute('href') ?? '')
+        .filter((href) => /fonts\.(googleapis|gstatic)\.com/i.test(href))
+    )
+    expect(externalFontLinks, route).toEqual([])
+  }
+})
+
+test('prefers-reduced-motion collapses transitions and disables hover scale', async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+
+  const photoHint = page
+    .getByRole('button', { name: /view full size/i })
+    .locator('span')
+    .first()
+
+  const controls = [
+    page.getByRole('link', { name: 'Download CV (PDF)' }),
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', {
+      name: 'CV',
+      exact: true,
+    }),
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', {
+      name: 'James Haworth',
+    }),
+    photoHint,
+  ]
+
+  const parseDurations = (raw: string) =>
+    raw.split(',').map((d) => {
+      const trimmed = d.trim()
+      return trimmed.endsWith('ms')
+        ? parseFloat(trimmed) / 1000
+        : parseFloat(trimmed)
+    })
+
+  // Baseline: controls actually animate when reduced motion is not requested
+  for (const control of controls) {
+    const raw = await control.evaluate(
+      (el) => getComputedStyle(el).transitionDuration
+    )
+    const durations = parseDurations(raw)
+    expect(Math.max(...durations)).toBeGreaterThanOrEqual(0.1)
+  }
+
+  // Reduced motion: all transition durations collapse to <= 0.01s
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const control of controls) {
+    await expect
+      .poll(async () => {
+        const raw = await control.evaluate(
+          (el) => getComputedStyle(el).transitionDuration
+        )
+        return Math.max(...parseDurations(raw))
+      })
+      .toBeLessThanOrEqual(0.01)
+  }
+
+  // Transform motion: York Wines play button scales on hover only when motion is allowed
+  await page.goto('/york-wines')
+  const play = page.getByRole('button', { name: /Play the video/ })
+  await play.hover()
+  expect(await play.evaluate((el) => getComputedStyle(el).scale)).toBe('none')
+
+  if (testInfo.project.name === 'desktop') {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await play.hover()
+    await expect
+      .poll(() => play.evaluate((el) => getComputedStyle(el).scale))
+      .not.toBe('none')
+  }
+})
+
+test('printing from dark mode keeps headings and muted text dark on white', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark', media: 'print' })
+  for (const route of ['/', '/work/verified-handles', '/cv']) {
+    await page.goto(route)
+    const failing = await page.evaluate(() => {
+      const parseRgb = (css: string) => {
+        const m = css.match(/\d+(\.\d+)?/g)
+        return m ? m.slice(0, 3).map(Number) : [255, 255, 255]
+      }
+      const luminance = ([r, g, b]: number[]) => {
+        const [rs, gs, bs] = [r, g, b].map((v) => {
+          const s = v / 255
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4)
+        })
+        return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs
+      }
+      const contrastOnWhite = (rgb: number[]) =>
+        (1 + 0.05) / (luminance(rgb) + 0.05)
+
+      const nodes = document.querySelectorAll(
+        'main h2, main h3, main .text-muted-foreground'
+      )
+      const bad: { text: string; color: string; ratio: number }[] = []
+      for (const el of nodes) {
+        const style = getComputedStyle(el)
+        if (style.display === 'none' || style.visibility === 'hidden') continue
+        const ratio = contrastOnWhite(parseRgb(style.color))
+        if (ratio < 4.5) {
+          bad.push({
+            text: (el.textContent ?? '').trim().slice(0, 40),
+            color: style.color,
+            ratio: Number(ratio.toFixed(2)),
+          })
+        }
+      }
+      return bad
+    })
+    expect(failing, route).toEqual([])
+  }
+})
+
+test('lightbox close button uses a dual-contrast focus ring in light mode', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  const open = page.getByRole('button', { name: /view full size/i })
+  await open.focus()
+  await page.keyboard.press('Enter')
+
+  const close = page.getByRole('button', { name: 'Close' })
+  await expect(close).toBeFocused()
+  const styles = await close.evaluate((el) => {
+    const s = getComputedStyle(el)
+    return {
+      outlineColor: s.outlineColor,
+      outlineWidth: s.outlineWidth,
+      boxShadow: s.boxShadow,
+    }
+  })
+  expect(styles.outlineColor).toBe('rgb(255, 255, 255)')
+  expect(styles.outlineWidth).toBe('2px')
+  expect(styles.boxShadow).toContain('rgb(0, 0, 0)')
 })
