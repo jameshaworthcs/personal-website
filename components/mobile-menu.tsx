@@ -12,7 +12,7 @@ export function MobileMenu() {
 
   return (
     <details ref={details} className="relative md:hidden">
-      <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-md hover:bg-muted [&::-webkit-details-marker]:hidden">
+      <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-md transition-colors duration-150 ease-out hover:bg-muted [&::-webkit-details-marker]:hidden">
         <Menu className="h-5 w-5" aria-hidden="true" />
         <span className="sr-only">Menu</span>
       </summary>
@@ -22,7 +22,7 @@ export function MobileMenu() {
             <Link
               href={link.href}
               onClick={() => details.current?.removeAttribute('open')}
-              className="block rounded-md px-3 py-2 hover:bg-muted"
+              className="block rounded-md px-3 py-3 text-sm transition-colors duration-150 ease-out hover:bg-muted"
             >
               {link.label}
             </Link>

@@ -97,15 +97,22 @@ function plain(latex) {
     )
   }
   // The public copy: \cvpublic is defined (no phone number), and no other
-  // build flag is, so ./build.sh --ai's "ideally in applied AI" is left out
-  return s
-    .replace(
-      /\\ifdefined\\(cv\w+)(?![a-zA-Z])([^]*?)\\fi/g,
+  // build flag is, so ./build.sh --ai's "ideally in applied AI" and
+  // ./build.sh --profile's custom summary are left out. Resolve innermost
+  // \ifdefined blocks first so nested conditionals (e.g. \cvai inside
+  // \cvprofile) match their own \else and \fi.
+  for (;;) {
+    const next = s.replace(
+      /\\ifdefined\\(cv\w+)(?![a-zA-Z])((?:(?!\\ifdefined\\cv\w+(?![a-zA-Z]))[^])*?)\\fi(?![a-zA-Z])/g,
       (match, name, body) => {
         const [then, otherwise = ''] = body.split(/\\else(?![a-zA-Z])/)
         return name === 'cvpublic' ? then : otherwise
       }
     )
+    if (next === s) break
+    s = next
+  }
+  return s
     .replace(/``/g, '“')
     .replace(/''/g, '”')
     .replace(/\$\|\$/g, '|')

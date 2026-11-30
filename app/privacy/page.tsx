@@ -18,22 +18,26 @@ export default function PrivacyPage() {
       <SiteHeader />
 
       <main id="main" className="grow">
-        <div className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-lg leading-relaxed">
-          <h1 className="text-4xl font-bold mb-8">Privacy</h1>
-          <p>
+        <div className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-base leading-relaxed">
+          <h1 className="mb-8 text-4xl font-bold tracking-[-0.03em]">
+            Privacy
+          </h1>
+          <p className="max-w-[56ch]">
             This site has no adverts and sets no cookies. I&apos;m James
             Haworth, and you can ask me anything about it at{' '}
             <A
               href="mailto:james@jhaworth.ai"
-              className="text-link underline underline-offset-4"
+              className="font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
             >
               james@jhaworth.ai
             </A>
             .
           </p>
 
-          <h2 className="text-2xl font-semibold pt-4">Visit counts</h2>
-          <p>
+          <h2 className="pt-4 text-xl font-semibold tracking-tight text-foreground">
+            Visit counts
+          </h2>
+          <p className="max-w-[56ch]">
             I count visits with Plausible Analytics, which I host myself at
             analytics.cloud.jhaworth.ai, to see which pages are read. It sets no
             cookies, doesn&apos;t store IP addresses, and only gives me totals,
@@ -42,13 +46,15 @@ export default function PrivacyPage() {
           </p>
           <AnalyticsOptOut />
 
-          <h2 className="text-2xl font-semibold pt-4">Hosting</h2>
-          <p>
+          <h2 className="pt-4 text-xl font-semibold tracking-tight text-foreground">
+            Hosting
+          </h2>
+          <p className="max-w-[56ch]">
             The site is hosted on GitHub Pages, and GitHub logs visitors&apos;
             IP addresses for security (
             <A
               href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
-              className="text-link underline underline-offset-4"
+              className="font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground"
             >
               GitHub&apos;s statement
             </A>
@@ -56,8 +62,10 @@ export default function PrivacyPage() {
             CloudFront.
           </p>
 
-          <h2 className="text-2xl font-semibold pt-4">Your settings</h2>
-          <p>
+          <h2 className="pt-4 text-xl font-semibold tracking-tight text-foreground">
+            Your settings
+          </h2>
+          <p className="max-w-[56ch]">
             If you pick a light or dark theme, or turn off visit counting, your
             browser keeps that choice on your device. Clearing this site&apos;s
             data removes it.

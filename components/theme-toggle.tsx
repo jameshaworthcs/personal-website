@@ -11,7 +11,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-      className="grid h-10 w-10 place-items-center rounded-md hover:bg-muted"
+      className="grid h-10 w-10 place-items-center rounded-md transition-colors duration-150 ease-out hover:bg-muted"
     >
       <Sun className="h-5 w-5 dark:hidden" aria-hidden="true" />
       <Moon className="hidden h-5 w-5 dark:block" aria-hidden="true" />
