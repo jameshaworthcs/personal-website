@@ -86,7 +86,7 @@ function useLightbox(alt: string) {
       <button
         type="button"
         onClick={() => dialogRef.current?.close()}
-        className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white transition-colors duration-150 ease-out hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/75 text-white transition-colors duration-150 ease-out hover:bg-black/90 focus-visible:shadow-[0_0_0_4px_rgb(0_0_0)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-white"
       >
         <X className="h-5 w-5" aria-hidden="true" />
         <span className="sr-only">Close</span>

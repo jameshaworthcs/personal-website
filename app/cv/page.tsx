@@ -201,7 +201,7 @@ export default function CvPage() {
           </CvSection>
 
           <CvSection title="Technical Skills">
-            <dl className="space-y-1.5 text-base leading-relaxed print:space-y-1 print:text-[10pt] print:leading-snug">
+            <dl className="space-y-1.5 text-base leading-relaxed print:break-inside-avoid print:space-y-1 print:text-[10pt] print:leading-snug">
               {skills.map((skill) => (
                 <div key={skill.group}>
                   <dt className="inline font-semibold print:font-bold">

@@ -417,7 +417,7 @@ test('printing from dark mode keeps headings and muted text dark on white', asyn
   }
 })
 
-test('lightbox close button uses a white focus ring in light mode', async ({
+test('lightbox close button uses a dual-contrast focus ring in light mode', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'light' })
@@ -428,8 +428,15 @@ test('lightbox close button uses a white focus ring in light mode', async ({
 
   const close = page.getByRole('button', { name: 'Close' })
   await expect(close).toBeFocused()
-  const outlineColor = await close.evaluate(
-    (el) => getComputedStyle(el).outlineColor
-  )
-  expect(outlineColor).toBe('rgb(255, 255, 255)')
+  const styles = await close.evaluate((el) => {
+    const s = getComputedStyle(el)
+    return {
+      outlineColor: s.outlineColor,
+      outlineWidth: s.outlineWidth,
+      boxShadow: s.boxShadow,
+    }
+  })
+  expect(styles.outlineColor).toBe('rgb(255, 255, 255)')
+  expect(styles.outlineWidth).toBe('2px')
+  expect(styles.boxShadow).toContain('rgb(0, 0, 0)')
 })
