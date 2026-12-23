@@ -21,6 +21,8 @@ export const cvLinks: Record<string, string> = {
   'App Store': 'https://apps.apple.com/app/id6827295597',
   'Google Play':
     'https://play.google.com/store/apps/details?id=org.verifiedhandles.app',
+  'Zero #275': 'https://github.com/Mail-0/Zero/pull/275',
+  'T3 Code #58927': 'https://github.com/pingdotgg/t3code/pull/58927',
 }
 
 export const cvEducation: CvEntry[] = [
@@ -96,10 +98,10 @@ export const cvExperience: CvEntry[] = [
         title: 'Founder & Engineer',
         period: '11/2020 – Present',
         bullets: [
-          'Run verifiedhandles.org, a public directory of verified social handles for 155,000+ public figures and organisations, nearly all matched to Wikidata',
+          'Run verifiedhandles.org, a public directory of verified social handles for 400,000+ public figures and organisations, nearly all matched to Wikidata',
           'In 2026, rebuilt it as a TypeScript/PostgreSQL platform replacing MediaWiki, PHP and Python bots; migrated all 591,000 revisions with zero data loss; live since 09/2026',
           'Designed its architecture, hosting and monitoring: production and staging behind Google Project Shield, nginx and Varnish; Prometheus, Loki and Grafana for metrics, logs and alerts; daily backups',
-          'Developed it with parallel Claude Code agents, each in its own clone: I review every change, and each is gated by 10,000+ tests and a staging deploy',
+          'Developed it with parallel Claude Code agents, each in its own clone: I review every change, and each is gated by 14,000+ tests and a staging deploy',
           'Shipped its iOS and Android apps (React Native, Expo, TypeScript) to the App Store and Google Play: look up any profile from the share sheet, a widget or Apple Watch, and search saved entries offline',
           'Built the Go OAuth 2.0/OpenID Connect provider behind sign-in on the site and apps',
           'Built an MCP server (120+ tools), listed in the official MCP Registry, through which I run the live directory with AI agents, every write audited',
@@ -170,6 +172,17 @@ export const cvProjects = [
     bullets: [
       "Open-source, local-first UK personal finance tracker: bank statements, CSV exports and screenshots go in; validated, Git-versioned data comes out (spending, investment returns, tax year, projections); a live feed reads holdings from Trading 212's API",
       'Built a field-level eval of its import pipeline on 40 synthetic CSV exports, PDF statements and phone screenshots: fully local on llama.cpp (Qwen3.6-35B-A3B), it reads 99.3% of 2,614 fields correctly',
+    ],
+  },
+  {
+    name: 'Merged open-source fixes',
+    stack: 'TypeScript, React',
+    link: {
+      label: 'github.com/jameshaworthcs',
+      href: 'https://github.com/jameshaworthcs',
+    },
+    bullets: [
+      'Found an open redirect, merged a first fix (Zero #275); clarified download errors (T3 Code #58927)',
     ],
   },
 ]
