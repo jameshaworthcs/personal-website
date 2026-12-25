@@ -228,22 +228,6 @@ export const work: Work[] = [
     },
   },
   {
-    title: 'Merged open-source fixes',
-    summary:
-      'Two merged pull requests. I found and reported an open redirect in Zero, an email app, and merged a first URL check, and made T3 Code, an app for coding agents, give clear errors when a voice model download fails, with tests.',
-    tags: ['TypeScript', 'React'],
-    links: [
-      {
-        label: 'Zero #275',
-        href: 'https://github.com/Mail-0/Zero/pull/275',
-      },
-      {
-        label: 'T3 Code #58927',
-        href: 'https://github.com/pingdotgg/t3code/pull/58927',
-      },
-    ],
-  },
-  {
     title: 'York Wines: website and SEO',
     summary:
       'Online shop sales up 30% and website traffic up 20% through SEO, site integrations and UX work. Offered a contract after the internship, then an extension.',

@@ -21,8 +21,6 @@ export const cvLinks: Record<string, string> = {
   'App Store': 'https://apps.apple.com/app/id6827295597',
   'Google Play':
     'https://play.google.com/store/apps/details?id=org.verifiedhandles.app',
-  'Zero #275': 'https://github.com/Mail-0/Zero/pull/275',
-  'T3 Code #58927': 'https://github.com/pingdotgg/t3code/pull/58927',
 }
 
 export const cvEducation: CvEntry[] = [
@@ -172,17 +170,6 @@ export const cvProjects = [
     bullets: [
       "Open-source, local-first UK personal finance tracker: bank statements, CSV exports and screenshots go in; validated, Git-versioned data comes out (spending, investment returns, tax year, projections); a live feed reads holdings from Trading 212's API",
       'Built a field-level eval of its import pipeline on 40 synthetic CSV exports, PDF statements and phone screenshots: fully local on llama.cpp (Qwen3.6-35B-A3B), it reads 99.3% of 2,614 fields correctly',
-    ],
-  },
-  {
-    name: 'Merged open-source fixes',
-    stack: 'TypeScript, React',
-    link: {
-      label: 'github.com/jameshaworthcs',
-      href: 'https://github.com/jameshaworthcs',
-    },
-    bullets: [
-      'Found an open redirect, merged a first fix (Zero #275); clarified download errors (T3 Code #58927)',
     ],
   },
 ]
