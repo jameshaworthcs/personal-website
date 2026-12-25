@@ -81,7 +81,7 @@ export const work: Work[] = [
     page: {
       slug: 'verified-handles',
       description:
-        'How James Haworth rebuilt Verified Handles, a directory of 155,000+ public figures and organisations, as a TypeScript/PostgreSQL platform.',
+        'How James Haworth rebuilt Verified Handles, a directory of 400,000+ public figures and organisations, as a TypeScript/PostgreSQL platform.',
       lede: 'In 2026 I rebuilt Verified Handles as a TypeScript/PostgreSQL platform, replacing MediaWiki, PHP and Python bots, and migrated all 591,000 historical revisions with zero data loss. It has been live since 09/2026.',
       facts: [
         { label: 'Role', value: 'Founder & Engineer' },
@@ -89,7 +89,7 @@ export const work: Work[] = [
         { label: 'Stack', value: 'TypeScript, PostgreSQL, Go' },
       ],
       figures: [
-        { value: '155,000+', label: 'public figures and organisations' },
+        { value: '400,000+', label: 'public figures and organisations' },
         { value: '591,000', label: 'historical revisions migrated' },
         { value: '0', label: 'revisions lost' },
       ],
@@ -97,12 +97,13 @@ export const work: Work[] = [
         {
           heading: 'What it is',
           paragraphs: [
-            'A public directory of verified social handles for 155,000+ public figures and organisations, nearly all of them linked to Wikidata.',
+            'A public directory of verified social handles for 400,000+ public figures and organisations, nearly all of them linked to Wikidata.',
           ],
           screenshot: {
             name: 'vh-home',
             alt: 'The verifiedhandles.org home page: a search box for 155,736 people and organisations, and a grid of trending entries.',
-            caption: 'The verifiedhandles.org home page, 10/2026.',
+            caption:
+              'The verifiedhandles.org home page, 10/2026, when it listed 155,736 entries.',
           },
         },
         {
@@ -138,7 +139,7 @@ export const work: Work[] = [
         {
           heading: 'How I built it',
           paragraphs: [
-            'I designed it, writing the design first in 06/2026, and built it with Claude Code. Since launch, development has run as a pipeline of parallel agents. Each task gets its own clone, database and ports. A worker must reproduce a bug and add a regression test that fails before fixing it. A script, not an agent, merges finished work into staging and re-runs the whole gate: typecheck, lint, build and about 10,000 tests on a fresh database. Nothing reaches production until I approve a release.',
+            'I designed it, writing the design first in 06/2026, and built it with Claude Code. Since launch, development has run as a pipeline of parallel agents. Each task gets its own clone, database and ports. A worker must reproduce a bug and add a regression test that fails before fixing it. A script, not an agent, merges finished work into staging and re-runs the whole gate: typecheck, lint, build and 14,000+ tests on a fresh database. Nothing reaches production until I approve a release.',
             'In the month after launch that pipeline merged 1,307 tasks and shipped 58 releases.',
           ],
         },

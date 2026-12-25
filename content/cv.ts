@@ -96,10 +96,10 @@ export const cvExperience: CvEntry[] = [
         title: 'Founder & Engineer',
         period: '11/2020 – Present',
         bullets: [
-          'Run verifiedhandles.org, a public directory of verified social handles for 155,000+ public figures and organisations, nearly all matched to Wikidata',
+          'Run verifiedhandles.org, a public directory of verified social handles for 400,000+ public figures and organisations, nearly all matched to Wikidata',
           'In 2026, rebuilt it as a TypeScript/PostgreSQL platform replacing MediaWiki, PHP and Python bots; migrated all 591,000 revisions with zero data loss; live since 09/2026',
           'Designed its architecture, hosting and monitoring: production and staging behind Google Project Shield, nginx and Varnish; Prometheus, Loki and Grafana for metrics, logs and alerts; daily backups',
-          'Developed it with parallel Claude Code agents, each in its own clone: I review every change, and each is gated by 10,000+ tests and a staging deploy',
+          'Developed it with parallel Claude Code agents, each in its own clone: I review every change, and each is gated by 14,000+ tests and a staging deploy',
           'Shipped its iOS and Android apps (React Native, Expo, TypeScript) to the App Store and Google Play: look up any profile from the share sheet, a widget or Apple Watch, and search saved entries offline',
           'Built the Go OAuth 2.0/OpenID Connect provider behind sign-in on the site and apps',
           'Built an MCP server (120+ tools), listed in the official MCP Registry, through which I run the live directory with AI agents, every write audited',
