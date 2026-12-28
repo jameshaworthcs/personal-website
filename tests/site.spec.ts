@@ -454,3 +454,28 @@ test('lightbox close button uses a dual-contrast focus ring in light mode', asyn
   expect(styles.outlineWidth).toBe('2px')
   expect(styles.boxShadow).toContain('rgb(0, 0, 0)')
 })
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('the York Wines video leaves only its built-in controls', async ({
+    page,
+  }) => {
+    await page.goto('/york-wines')
+    await expect(page.locator('video[controls]')).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: /Play the video/ })
+    ).toBeHidden()
+  })
+
+  test('the privacy page says visits are not counted', async ({ page }) => {
+    await page.goto('/privacy')
+    await expect(
+      page.getByText('JavaScript is off, so your visits are not counted.')
+    ).toBeVisible()
+    await expect(page.getByText(/Checking this browser/)).toBeHidden()
+    await expect(
+      page.getByRole('button', { name: 'Stop counting my visits' })
+    ).toBeHidden()
+  })
+})

@@ -17,13 +17,14 @@ export function YorkWinesPlayer({ src }: { src: string }) {
 
   return (
     <div className="relative overflow-hidden rounded-xl bg-black">
-      {/* Before the player, so it is the first thing Tab reaches */}
+      {/* Before the player, so it is the first thing Tab reaches. Without
+          JavaScript it can't start the video, so only the controls show */}
       {!started && (
         <button
           type="button"
           onClick={playVideo}
           aria-label="Play the video (43 seconds, with captions)"
-          className="absolute inset-0 z-[1] m-auto h-[88px] w-[88px] cursor-pointer rounded-full focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:transition-transform motion-safe:hover:scale-110"
+          className="absolute inset-0 z-[1] m-auto h-[88px] w-[88px] cursor-pointer rounded-full focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:transition-transform motion-safe:hover:scale-110 noscript:hidden"
         >
           <svg viewBox="0 0 100 100" width="88" height="88" aria-hidden="true">
             <circle cx="50" cy="50" r="45" fill="rgba(0,0,0,0.7)" />
