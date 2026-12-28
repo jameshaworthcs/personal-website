@@ -171,7 +171,21 @@ test('each page has its own title and canonical URL', async ({ page }) => {
     expect(canonical, path).toBe(
       path === '/' ? 'https://j-h.ai' : `https://j-h.ai${path}`
     )
+    // Link previews describe the page that was shared, not the home page
+    const og = (property: string) =>
+      page.locator(`meta[property="og:${property}"]`).getAttribute('content')
+    expect(await og('url'), path).toBe(canonical)
+    expect(await og('title'), path).toBe(title)
+    expect(await og('description'), path).toBe(
+      await page.locator('meta[name="description"]').getAttribute('content')
+    )
+    expect(await og('image'), path).toMatch(/^https:\/\/j-h\.ai\/.+/)
   }
+})
+
+test('the 404 page says so in its title', async ({ page }) => {
+  await page.goto('/does-not-exist')
+  await expect(page).toHaveTitle('Page not found · James Haworth')
 })
 
 test('the home page describes James in structured data', async ({ page }) => {

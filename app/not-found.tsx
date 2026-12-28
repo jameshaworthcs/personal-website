@@ -1,6 +1,11 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { Footer } from '@/components/footer'
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+}
 
 // GitHub Pages serves /york-wines but not /york-wines/, so send a
 // trailing-slash URL to its slash-less twin before showing this page
