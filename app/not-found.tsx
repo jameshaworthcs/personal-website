@@ -8,11 +8,13 @@ export const metadata: Metadata = {
 }
 
 // GitHub Pages serves /york-wines but not /york-wines/, so send a
-// trailing-slash URL to its slash-less twin before showing this page
+// trailing-slash URL to its slash-less twin, with repeated leading slashes
+// collapsed to one, before showing this page
 const trailingSlashFallback = `(function () {
   var p = location.pathname
   if (p.length > 1 && p.slice(-1) === '/') {
-    location.replace(p.slice(0, -1) + location.search + location.hash)
+    p = p.slice(0, -1).replace(/^\\/+/, '/')
+    location.replace(p + location.search + location.hash)
   }
 })()`
 

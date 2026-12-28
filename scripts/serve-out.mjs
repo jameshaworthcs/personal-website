@@ -37,7 +37,8 @@ async function isFile(path) {
 }
 
 createServer(async (req, res) => {
-  const url = new URL(req.url ?? '/', 'http://localhost')
+  // Joined, not resolved, so a path that starts with // is still a path
+  const url = new URL(`http://localhost${req.url ?? '/'}`)
   const path = normalize(decodeURIComponent(url.pathname))
   const file = join(root, path)
   if (file !== root && !file.startsWith(root + sep)) {
