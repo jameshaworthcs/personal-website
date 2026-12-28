@@ -17,12 +17,30 @@ import {
   type CvEntry,
 } from '@/content/cv'
 
+const description =
+  'The CV of James Haworth, Software Engineer: education, experience, projects, technical skills, courses and awards.'
+
 export const metadata: Metadata = {
   title: 'CV',
-  description:
-    'The CV of James Haworth, Software Engineer: education, experience, projects, technical skills, courses and awards.',
+  description,
   alternates: {
     canonical: '/cv',
+  },
+  openGraph: {
+    type: 'website',
+    url: '/cv',
+    siteName: 'James Haworth',
+    locale: 'en_GB',
+    title: 'CV · James Haworth',
+    description,
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'James Haworth, Software Engineer',
+      },
+    ],
   },
 }
 

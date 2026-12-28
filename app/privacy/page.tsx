@@ -4,11 +4,29 @@ import { SiteHeader } from '@/components/site-header'
 import { Footer } from '@/components/footer'
 import { AnalyticsOptOut } from '@/components/analytics-opt-out'
 
+const description = 'What this site records about visitors, and how to opt out.'
+
 export const metadata: Metadata = {
   title: 'Privacy',
-  description: 'What this site records about visitors, and how to opt out.',
+  description,
   alternates: {
     canonical: '/privacy',
+  },
+  openGraph: {
+    type: 'website',
+    url: '/privacy',
+    siteName: 'James Haworth',
+    locale: 'en_GB',
+    title: 'Privacy · James Haworth',
+    description,
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'James Haworth, Software Engineer',
+      },
+    ],
   },
 }
 
