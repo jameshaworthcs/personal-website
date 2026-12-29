@@ -139,6 +139,21 @@ test('a trailing slash still reaches the page', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText(/York Wines/)
 })
 
+test('repeated leading slashes are normalised on unknown paths', async ({
+  page,
+  baseURL,
+}) => {
+  for (const [from, to] of [
+    ['//does-not-exist/', '/does-not-exist'],
+    ['///does-not-exist/', '/does-not-exist'],
+    ['//does-not-exist/?a=1#main', '/does-not-exist?a=1#main'],
+  ]) {
+    await page.goto(`${baseURL}${from}`)
+    await expect(page, from).toHaveURL(`${baseURL}${to}`)
+    await expect(page.locator('h1'), from).toHaveText('Page not found')
+  }
+})
+
 test('/blog sends readers home', async ({ page }) => {
   await page.goto('/blog')
   await expect(page).toHaveURL(/\/$/)
