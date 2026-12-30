@@ -5,7 +5,8 @@
 // usage: node scripts/serve-out.mjs [port]
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
-import { extname, join, normalize, sep } from 'node:path'
+import { extname, join, sep } from 'node:path'
+import { normalize } from 'node:path/posix'
 import { gzipSync } from 'node:zlib'
 
 const root = join(process.cwd(), 'out')
@@ -39,6 +40,7 @@ async function isFile(path) {
 createServer(async (req, res) => {
   // Joined, not resolved, so a path that starts with // is still a path
   const url = new URL(`http://localhost${req.url ?? '/'}`)
+  // A URL path has forward slashes on every system, unlike the file it names
   const path = normalize(decodeURIComponent(url.pathname))
   const file = join(root, path)
   if (file !== root && !file.startsWith(root + sep)) {
