@@ -139,23 +139,23 @@ export const work: Work[] = [
         {
           heading: 'How I built it',
           paragraphs: [
-            'I designed it, writing the design first in 06/2026, and built it with Claude Code. Since launch, development has run as a pipeline of parallel agents. Each task gets its own clone, database and ports. A worker must reproduce a bug and add a regression test that fails before fixing it. A script, not an agent, merges finished work into staging and re-runs the whole gate: typecheck, lint, build and 14,000+ tests on a fresh database. Nothing reaches production until I approve a release.',
-            'In the month after launch that pipeline merged 1,307 tasks and shipped 58 releases.',
+            'I designed it, writing the design first in 06/2026, and built it with Claude Code. Since launch, development has run as a pipeline of parallel agents. Each task gets its own checkout and branch, and its own database when it needs one. A worker must reproduce a bug and add a regression test that fails before fixing it. Finished work goes into staging by pull request. A script, not an agent, then runs the whole gate on the result: typecheck, lint, build and 14,000+ tests on a fresh database. Staging deploys itself only when that passes. Production moves only by a deliberate release of the commit staging is running, and I approve each release or the plan it belongs to.',
+            'In the month after launch, when a script merged each task from its own clone, the pipeline merged 1,307 tasks and shipped 58 releases. Pull requests replaced that script in 12/2026.',
           ],
         },
         {
           heading: 'What went wrong, and what I changed',
           paragraphs: [
-            "Parallel agents sharing one checkout overwrote each other's work: a git stash mixed up two runs, and a reset deleted a good merge. I moved every run into its own clone and made one script the only thing that writes to staging.",
+            "Parallel agents sharing one checkout overwrote each other's work: a git stash mixed up two runs, and a reset deleted a good merge. I moved every run into its own clone and made one script the only thing that wrote to staging, until pull requests replaced it in 12/2026.",
             "A shared development database hid about 317 integration tests that were silently skipped. Each gate now gets its own throwaway database and fails if it doesn't have one.",
             'One schema migration held a lock for 48 seconds and 16 requests failed. Changes to big tables now follow a separate, expand-then-contract rule.',
             'Moving production to a new server in 10/2026 took the site offline for about 34 minutes, longer than planned: the edge proxy reached the new server over HTTPS, not the HTTP the runbook assumed. The move script now sets up and checks HTTPS before any switch.',
           ],
         },
         {
-          heading: 'Since launch',
+          heading: 'The first four weeks',
           paragraphs: [
-            "In its first four weeks the new site had six times the Google Search clicks of the old site's last four weeks, from about the same number of impressions.",
+            "In its first four weeks, 09/2026 to 10/2026, the new site had six times the Google Search clicks of the old site's last four weeks, from about the same number of impressions. That compares the launch only, not traffic since.",
           ],
         },
       ],
@@ -204,7 +204,7 @@ export const work: Work[] = [
           heading: 'Using it',
           paragraphs: [
             'I run the live directory through it. In 10/2026 a dry run and one confirmed call fixed the Goodreads link template, repairing dead links on 5,624 handles, and an agent merged a duplicate entry after its dry run named the entry to confirm.',
-            "The guards hold. When an agent using a key tried to approve a change on staging, it was refused, because keys can't approve changes, and nothing was written.",
+            "The guards hold. A key can approve a change to an entry only if its owner can and its own ceiling allows it, and no key can approve an edit to Wikidata: that takes a signed-in person. In 10/2026 an agent on staging tried a step its key wasn't allowed to take. It was refused, and nothing was written.",
           ],
         },
         {
