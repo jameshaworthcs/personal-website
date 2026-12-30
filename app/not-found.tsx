@@ -3,8 +3,14 @@ import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { Footer } from '@/components/footer'
 
+// null drops what the root layout sets for the home page: this page has no
+// address of its own to describe, link to or preview. Next adds the noindex.
 export const metadata: Metadata = {
   title: 'Page not found',
+  description: null,
+  alternates: null,
+  openGraph: null,
+  twitter: null,
 }
 
 // GitHub Pages serves /york-wines but not /york-wines/, so send a

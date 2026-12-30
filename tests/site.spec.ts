@@ -203,6 +203,22 @@ test('the 404 page says so in its title', async ({ page }) => {
   await expect(page).toHaveTitle('Page not found · James Haworth')
 })
 
+test('the 404 page is noindex and carries no home page metadata', async ({
+  request,
+}) => {
+  // The served HTML, which is all that link previews and most crawlers read
+  const response = await request.get('/does-not-exist')
+  expect(response.status()).toBe(404)
+  const html = await response.text()
+  expect(html).toContain('<title>Page not found · James Haworth</title>')
+  expect(html.match(/<meta name="robots"[^>]*>/g)).toEqual([
+    '<meta name="robots" content="noindex"/>',
+  ])
+  expect(html).not.toMatch(/<meta name="(description|twitter:)/)
+  expect(html).not.toContain('<meta property="og:')
+  expect(html).not.toContain('<link rel="canonical"')
+})
+
 test('the home page describes James in structured data', async ({ page }) => {
   await page.goto('/')
   const json = await page
