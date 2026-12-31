@@ -9,7 +9,8 @@
         "http://localhost:4174/work/verified-handles",
         "http://localhost:4174/york-wines",
         "http://localhost:4174/privacy",
-        "http://localhost:4174/work/verified-handles-mcp"
+        "http://localhost:4174/work/verified-handles-mcp",
+        "http://localhost:4174/blog/graceful-shutdown-keep-alive"
       ],
       "numberOfRuns": 3
     },

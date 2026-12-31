@@ -14,16 +14,16 @@ The personal website of James Haworth, live at [j-h.ai](https://j-h.ai).
 
 ## Layout
 
-| Path                      | What it holds                                                                   |
-| ------------------------- | ------------------------------------------------------------------------------- |
-| `content/`                | Every fact on the site, as typed data: profile, experience, work, education, CV |
-| `app/`                    | Pages: home, `/cv`, `/work/[slug]`, `/york-wines`, `/privacy`, metadata files   |
-| `components/`             | The pieces the pages are built from                                             |
-| `tests/`                  | Playwright tests, including axe in both themes                                  |
-| `scripts/serve-out.mjs`   | Serves `./out` the way GitHub Pages does, for the tests and Lighthouse          |
-| `scripts/images.mjs`      | Builds the photo's AVIF, WebP and JPEG sizes from `assets/photo.jpg`            |
-| `scripts/screenshots.mjs` | Captures the project screenshots at 3840 px and builds their sizes              |
-| `scripts/check-cv.mjs`    | Compares the site's facts with the CV's LaTeX source                            |
+| Path                      | What it holds                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| `content/`                | Every fact on the site, as typed data: profile, experience, work, education, CV, blog |
+| `app/`                    | Pages: home, `/cv`, `/work/[slug]`, `/blog`, `/york-wines`, `/privacy`, metadata      |
+| `components/`             | The pieces the pages are built from                                                   |
+| `tests/`                  | Playwright tests, including axe in both themes                                        |
+| `scripts/serve-out.mjs`   | Serves `./out` the way GitHub Pages does, for the tests and Lighthouse                |
+| `scripts/images.mjs`      | Builds the photo's AVIF, WebP and JPEG sizes from `assets/photo.jpg`                  |
+| `scripts/screenshots.mjs` | Captures the project screenshots at 3840 px and builds their sizes                    |
+| `scripts/check-cv.mjs`    | Compares the site's facts with the CV's LaTeX source                                  |
 
 ## Running it
 
@@ -49,7 +49,7 @@ npm run validate:html  # html-validate on ./out
 npm run test:e2e       # Playwright: axe, keyboard, links, URLs on sent CVs
 ```
 
-Lighthouse CI then audits six pages three times each against the scores and
+Lighthouse CI then audits seven pages three times each against the scores and
 budgets in `lighthouserc.json`. To run the tests in an installed Chrome rather
 than Playwright's own, set `PLAYWRIGHT_CHANNEL=chrome`.
 

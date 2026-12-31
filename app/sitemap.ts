@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { posts } from '@/content/posts'
 import { workPages } from '@/content/work'
 
 export const dynamic = 'force-static'
@@ -11,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `https://j-h.ai/work/${item.page.slug}`,
     })),
     { url: 'https://j-h.ai/york-wines' },
+    { url: 'https://j-h.ai/blog' },
+    ...posts.map((post) => ({ url: `https://j-h.ai/blog/${post.slug}` })),
     { url: 'https://j-h.ai/privacy' },
   ]
 }

@@ -24,6 +24,9 @@ jobs:
         https://j-h.ai/work/verified-handles-mcp
         https://j-h.ai/york-wines
         https://j-h.ai/privacy
+        https://j-h.ai/blog
+        https://j-h.ai/blog/graceful-shutdown-keep-alive
+        https://j-h.ai/blog/ci-for-coding-agents
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

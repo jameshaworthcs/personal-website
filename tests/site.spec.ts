@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { posts } from '../content/posts'
 import { isFollowed } from '../lib/links'
 
 // Every page a visitor can reach, plus the 404 page
@@ -15,6 +16,9 @@ const pages = [
   '/work/agent-ci',
   '/york-wines',
   '/privacy',
+  '/blog',
+  '/blog/graceful-shutdown-keep-alive',
+  '/blog/ci-for-coding-agents',
   '/does-not-exist',
 ]
 
@@ -156,9 +160,27 @@ test('repeated leading slashes are normalised on unknown paths', async ({
   }
 })
 
-test('/blog sends readers home', async ({ page }) => {
+test('/blog lists every post, and each leads back', async ({ page }) => {
   await page.goto('/blog')
-  await expect(page).toHaveURL(/\/$/)
+  const links = page.locator('main h2 a')
+  await expect(links).toHaveCount(posts.length)
+  for (const [i, post] of posts.entries()) {
+    await links.nth(i).click()
+    await expect(page.locator('h1')).toHaveText(post.title)
+    await page.getByRole('link', { name: '← Blog' }).click()
+    await expect(page.locator('h1')).toHaveText('Blog')
+  }
+})
+
+test('code in a post scrolls from the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/blog/graceful-shutdown-keep-alive')
+  const code = page.getByRole('region', { name: /^Ending each connection/ })
+  await code.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect
+    .poll(() => code.evaluate((el) => el.scrollLeft))
+    .toBeGreaterThan(0)
 })
 
 test('the privacy page can switch visit counting off and on', async ({
