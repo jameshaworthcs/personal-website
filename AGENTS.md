@@ -55,6 +55,6 @@ npm run test:e2e       # Playwright: axe (light & dark), 320 px fit, keyboard, l
 
 Lighthouse CI additionally enforces the scores and budgets in
 `lighthouserc.json` (Performance >= 0.90, Accessibility / Best Practices / SEO =
-1.00, CLS <= 0.05, total byte weight <= 450 kB) against six built pages. Use
+1.00, CLS <= 0.05, total byte weight <= 450 kB) against seven built pages. Use
 `PLAYWRIGHT_CHANNEL=chrome` if running Playwright against a locally installed
 Chrome binary.

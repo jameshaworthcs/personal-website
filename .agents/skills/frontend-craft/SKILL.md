@@ -109,7 +109,8 @@ readiness, and CV parity while elevating visual clarity from top to bottom.
 - **Single-family `Geist` (at most 2 families)**: The site uses self-hosted
   `Geist` (`--font-geist-sans`) across weights without loading a separate
   monospace font. Never add a 3rd font family, and only introduce a monospace
-  face if genuine code blocks require it.
+  face if genuine code blocks require it. Code in blog posts uses the system
+  monospace stack (`font-mono`), so it downloads nothing.
 - **Tabular numerals everywhere numbers align**: `tabular-nums`
   (`font-variant-numeric: tabular-nums`) is enabled on `body` so all dates
   (`07/2026 – Present`), metrics (`155,000+`, `591,000`, `30%`), timestamps
