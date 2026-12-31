@@ -7,7 +7,7 @@ export const gracefulShutdown: Post = {
     "Node's server.close() waits for any connection that was busy when it was called, and a proxy keeps those open. Three fixes that lose data, and one that doesn't.",
   date: '2026-12',
   intro: [
-    '[Verified Handles](/work/verified-handles) runs as three Node processes behind Varnish. When one is restarted, it should finish the requests it has and exit, which takes about two seconds. Between 26 and 30 December 2026, 9 of 80 stops of the web processes ran to a 12-second limit instead, and the process was killed or exited with an error.',
+    '[Verified Handles](/work/verified-handles) runs as three Node processes behind Varnish. When one is restarted, it should finish the requests it has and exit, which then took about two seconds. Between 26 and 30 December 2026, 9 of 80 stops of the web processes ran to a 12-second limit instead, and the process was killed or exited with an error.',
   ],
   sections: [
     {
@@ -17,7 +17,7 @@ export const gracefulShutdown: Post = {
           ordered: true,
           list: [
             'systemd sends `SIGTERM`.',
-            "The readiness check starts answering 503, but the app goes on serving for two seconds. That is Varnish's probe interval, so Varnish has stopped sending requests before any are refused.",
+            "The readiness check starts answering 503, but the app goes on serving, so that Varnish can stop sending requests before any are refused. That wait was two seconds, Varnish's probe interval. It is now 4.5, for a reason that comes at the end.",
             'The app calls `server.close()`, which takes no new connections and waits for the open ones to end.',
             'Background jobs stop, the database pools close, and the process exits 0.',
           ],
@@ -105,12 +105,26 @@ function end(socket) {
         {
           list: [
             'Before: 12.04 seconds, exit code 1.',
-            'After: 2.07 to 2.08 seconds, exit code 0. Two of those seconds are the wait for Varnish.',
+            'After: 2.07 to 2.08 seconds, exit code 0. Two of those seconds are the wait for Varnish, as it was then.',
             'With 200 clients that send the next request the instant they are answered: 2.30 to 2.37 seconds, with no answer cut short.',
           ],
         },
         'The tests start a real process, send it `SIGTERM` and check the bytes each client receives. They fail on the old code.',
-        'The fix went live on 31 December 2026. The restart that shipped it was stopping the old version, so these are rehearsal figures, not production ones.',
+        'The fix went live on 31 December 2026. Late that evening, two more releases each restarted all three processes, and the logs show no stop coming near the deadline:',
+        {
+          list: [
+            'With the two-second wait for Varnish: 2.25 seconds for the process that runs the background jobs, and 2.03 for each web process.',
+            'With a 4.5-second wait: 4.55 seconds, and 4.51 for each web process.',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Two seconds was too short',
+      blocks: [
+        'The longer wait corrects a mistake of mine. Varnish probes every two seconds, but it drops a process only when two of its last three probes have failed. That can be four seconds after `SIGTERM`. With a two-second wait, Varnish could still send a request to a process that had stopped listening, and it retries only `GET` and `HEAD`.',
+        'In the three stops with the longer wait, Varnish dropped the process 3.94, 3.14 and 3.10 seconds after `SIGTERM`. Two seconds would have been too short each time. At 4.5, the closest left 0.56 seconds to spare.',
+        "During that release, all 436 of its checks on the site were answered 200. The site's edge log has 1,375 requests over the same two minutes and no 5xx. The only 503s were the readiness check's own, two from each process.",
       ],
     },
   ],

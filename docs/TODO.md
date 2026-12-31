@@ -11,10 +11,7 @@ None waiting to be picked up. The [UI craft audit](UI-CRAFT-AUDIT.md) is resolve
 
 - [ ] **Deploy (the owner).** Merged to `main` but not live until the owner approves the newest run's `github-pages`
       deployment: the Verified Handles wording, screenshot and CV (#90), the JEMEDIA Accounts and agent CI case studies (#91),
-      and the blog (#92).
-- [ ] **The shutdown post's figures.** `content/posts/graceful-shutdown.ts` says its timings are from a rehearsal. Once
-      Verified Handles' production logs show `shutdown complete` for all three processes, replace that paragraph with the
-      production timings.
+      and the blog (#92), with the shutdown post's production timings.
 
 ## Held
 
