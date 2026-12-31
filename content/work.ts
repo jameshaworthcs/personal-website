@@ -33,6 +33,8 @@ const countingHouseRepo = 'https://github.com/jameshaworthcs/countinghouse'
 const verifiedHandles = 'https://verifiedhandles.org'
 const mcpRepo = 'https://github.com/jameshaworthcs/verifiedhandles-mcp'
 const mcpDocs = 'https://verifiedhandles.org/developers/mcp'
+const accountsDiscovery =
+  'https://auth.jemedia.xyz/.well-known/openid-configuration'
 
 export const work: Work[] = [
   {
@@ -223,6 +225,144 @@ export const work: Work[] = [
             alt: 'The guide to connecting an agent on verifiedhandles.org: server address, transport, keys and version, then the guides.',
             caption: "The MCP server's guide on verifiedhandles.org, 10/2026.",
           },
+        },
+      ],
+    },
+  },
+  {
+    title: 'JEMEDIA Accounts',
+    summary:
+      'The sign-in service behind Verified Handles: an OAuth 2.0 and OpenID Connect provider in Go, with passkeys, back-channel logout and signed account events.',
+    tags: ['Go', 'PostgreSQL', 'OpenID Connect', 'WebAuthn'],
+    links: [{ label: 'Discovery document', href: accountsDiscovery }],
+    page: {
+      slug: 'jemedia-accounts',
+      description:
+        'JEMEDIA Accounts, an OAuth 2.0 and OpenID Connect provider in Go: how it signs people out everywhere, how it was audited and how it ships.',
+      lede: "The sign-in service behind Verified Handles' website and apps. It is an OAuth 2.0 and OpenID Connect provider I built in Go, with passkeys, back-channel logout and signed account events.",
+      facts: [
+        { label: 'Used by', value: 'Verified Handles' },
+        { label: 'When', value: '04/2026 – Present' },
+        { label: 'Stack', value: 'Go, PostgreSQL, templ' },
+        { label: 'Code', value: 'Private' },
+      ],
+      sections: [
+        {
+          heading: 'What it is',
+          paragraphs: [
+            'One Go binary and a PostgreSQL database. It serves the sign-in and account pages, the admin panel and the OAuth endpoints. Apps are grouped into tenants, and a tenant can have its own sign-in address, branding and rules.',
+            'The authorisation code flow with PKCE, client credentials and refresh tokens are built on the Fosite library. The device flow, for command-line tools and TVs, is my own.',
+            "People sign in with a password, an email link or code, Google, Apple or a passkey. Each session records what the sign-in proved, so a security key that was only touched doesn't count as two factors.",
+          ],
+        },
+        {
+          heading: 'Signing out everywhere',
+          paragraphs: [
+            'When someone changes their password or signs out of every device, the apps they use have to hear about it. The change, the record of it and the list of apps to tell are written in one database transaction. Each app is then sent a signed logout token (OpenID Connect Back-Channel Logout), retried for up to seven days, so an app that is down holds nothing up.',
+            'A sign-in already under way at that moment is the harder case. Every session, code and token carries a counter that was read before the sign-in was checked, and signing out everywhere raises the counter. Anything carrying an older number is refused, whenever it was written.',
+            "Account events use the same delivery code. An app that registers for them gets a signed OpenID RISC event when an account is disabled, enabled or deleted, or its email address changes. An app that isn't allowed to see the address is told that it changed, but not what to.",
+          ],
+        },
+        {
+          heading: 'The security audits',
+          paragraphs: [
+            "Since 09/2026 I have audited the code repeatedly with AI agents. These are my own audits, not an outside firm's. Some agents look for flaws, and others are told to refute what they find. A fix merges only after a review by a different model, green CI and my approval.",
+            'The audits have recorded 236 findings. 218 were fixed, and all 218 fixes are live. Another 15 were refuted, and 3 were accepted as trade-offs, each with a written decision. More than 100 of the findings have a proof test that failed before the fix and passed after it.',
+          ],
+        },
+        {
+          heading: 'Testing',
+          bullets: [
+            'About 2,200 Go tests, run with the race detector.',
+            'No mocked database: each integration test makes its own PostgreSQL database and drops it afterwards.',
+            'Playwright runs sign-in, consent, the device flow and the admin panel in Chrome on every pull request.',
+            'Fuzz tests cover redirect addresses, token parsing and email rules.',
+          ],
+        },
+        {
+          heading: 'How a release ships',
+          paragraphs: [
+            "One workflow publishes images, and it runs only on a merge to main. It tests that exact commit, builds the image and signs its digest with cosign, using the workflow's own short-lived identity, so there is no signing key to steal.",
+            'I deploy by hand, and GitHub has no access to the server. The server refuses an image unless that workflow signed it on main. It then runs the database migrations, replaces the app and checks its health.',
+            "It is one container, so a deploy isn't free of downtime. In a 12/2026 release, which took the schema to migration 76, one of 118 requests failed while the container was replaced.",
+          ],
+        },
+        {
+          heading: 'Backups',
+          paragraphs: [
+            "The database is backed up every night, encrypted to a key the server doesn't hold. Another machine collects each backup and checks that it decrypts. Once a week it loads the newest into an empty database to prove that it restores.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    title: 'CI and guardrails for AI agents',
+    summary:
+      'Several AI agents work on my repositories at once. Each CI job gets its own throwaway virtual machine, and each task gets its own checkout.',
+    tags: ['GitHub Actions', 'QEMU/KVM', 'nftables', 'Prometheus'],
+    links: [],
+    page: {
+      slug: 'agent-ci',
+      description:
+        'How James Haworth runs CI for AI agents: a throwaway virtual machine per job, a checkout per task, and alerts that are tested like code.',
+      lede: 'Several AI agents work on my repositories at once. Each CI job gets its own throwaway virtual machine on my own hardware, and each task gets its own checkout.',
+      facts: [
+        { label: 'Role', value: 'My own infrastructure' },
+        { label: 'When', value: '11/2026 – Present' },
+        { label: 'Stack', value: 'Bash, QEMU/KVM, nftables, Prometheus' },
+        { label: 'Code', value: 'Private' },
+      ],
+      sections: [
+        {
+          heading: 'The problem',
+          paragraphs: [
+            'In 10/2026, CI on pull requests used up my GitHub Actions allowance for the month. The usual answer is a self-hosted runner, but one that stays up between jobs keeps whatever the last job left behind, and its jobs run beside everything else on that machine.',
+            "The checkouts had the same fault. Agents that shared one overwrote each other's work.",
+          ],
+        },
+        {
+          heading: 'One virtual machine per job',
+          paragraphs: [
+            'A small service watches for queued jobs in seven private repositories. For each one it registers a single-use runner with GitHub, puts a copy-on-write disk over a base image and boots a virtual machine. The machine takes one job and powers off, and the disk is deleted.',
+            "Up to six run at once, within a fixed memory budget. A repository with nothing running goes first, so a busy one can't starve the rest. The base image is rebuilt every week.",
+          ],
+        },
+        {
+          heading: 'What a job can reach',
+          bullets: [
+            "The internet, but not my network, my VPN or the machine it runs on. A firewall rule on the runner's own user blocks them.",
+            "Before each boot the service checks that the rule works. If it doesn't, nothing boots.",
+            "No shared folders, and no access to the host's Docker. The GitHub token that registers runners never enters a virtual machine.",
+            "Private repositories only. On a public one, a stranger's pull request could run code on it. This site is public, so its CI stays on GitHub's runners.",
+          ],
+        },
+        {
+          heading: 'One checkout per task',
+          paragraphs: [
+            'Each task gets its own Git worktree or clone, set up by a script in the repository. The main checkouts are only a cache: they update themselves, and nobody works in them.',
+            "Git hooks enforce that for every tool, and for me. A commit or push from one of the ten main checkouts is refused, with the command to make a worktree instead, unless I override it for that one command. A hook can't stop a process from deleting files, so the main checkouts hold nothing that can't be rebuilt.",
+          ],
+        },
+        {
+          heading: 'From merge to production',
+          paragraphs: [
+            "Merging a change to Verified Handles or JEMEDIA Accounts doesn't release it. Verified Handles' staging site takes a commit only once the full test suite has passed on it, and production moves by a separate, deliberate release. JEMEDIA Accounts runs only images signed by its own build.",
+          ],
+        },
+        {
+          heading: 'Watching it',
+          paragraphs: [
+            'Prometheus and Grafana watch the runners, the servers and the backups. There are alerts for a stalled runner service, an old base image and a missing firewall rule. All 90 alert rules on the monitoring server have a unit test that makes them fire.',
+            "Backups of Verified Handles are copied to another machine, checked, and kept there only as files encrypted with age. The key that opens them isn't on that machine.",
+          ],
+        },
+        {
+          heading: 'What went wrong, and what I changed',
+          paragraphs: [
+            "The first firewall rule, in 11/2026, accepted packets from any user but the runner, then rejected what was left. The kernel's own reset packets belong to no user, so they were rejected too, and for 37 minutes a refused local connection hung instead of failing, for everything on the machine. The rule now names only the runner.",
+            "In 12/2026 an agent working on the mobile app started in the website's folder and deleted its build output. Tasks now start in the project they belong to, in a worktree of their own.",
+          ],
         },
       ],
     },
