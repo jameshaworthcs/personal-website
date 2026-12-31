@@ -97,13 +97,13 @@ export const work: Work[] = [
         {
           heading: 'What it is',
           paragraphs: [
-            'A public directory of verified social handles for 400,000+ public figures and organisations, nearly all of them linked to Wikidata.',
+            'A public directory of official social handles for 400,000+ public figures and organisations, nearly all of them linked to Wikidata.',
           ],
           screenshot: {
             name: 'vh-home',
-            alt: 'The verifiedhandles.org home page: a search box for 155,736 people and organisations, and a grid of trending entries.',
+            alt: 'The verifiedhandles.org home page: a search box, a count of 459,432 people and organisations, a list of trending entries, and news and guides.',
             caption:
-              'The verifiedhandles.org home page, 10/2026, when it listed 155,736 entries.',
+              'The verifiedhandles.org home page, 12/2026, when it listed 459,432 entries.',
           },
         },
         {
