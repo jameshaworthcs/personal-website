@@ -110,16 +110,18 @@ export default function Home() {
                   {item.summary}
                 </p>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                  <ul className="flex flex-wrap gap-x-5 gap-y-1">
-                    {item.links.map((link) => (
-                      <li key={link.href}>
-                        <A href={link.href} className={rowLinkClass}>
-                          {link.label}
-                        </A>
-                      </li>
-                    ))}
-                  </ul>
-                  <Tags tags={item.tags} />
+                  {item.links.length > 0 && (
+                    <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                      {item.links.map((link) => (
+                        <li key={link.href}>
+                          <A href={link.href} className={rowLinkClass}>
+                            {link.label}
+                          </A>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <Tags tags={item.tags} className="sm:ml-auto" />
                 </div>
               </li>
             ))}

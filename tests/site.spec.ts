@@ -11,6 +11,8 @@ const pages = [
   '/work/counting-house',
   '/work/verified-handles',
   '/work/verified-handles-mcp',
+  '/work/jemedia-accounts',
+  '/work/agent-ci',
   '/york-wines',
   '/privacy',
   '/does-not-exist',

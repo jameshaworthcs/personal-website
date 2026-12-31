@@ -95,18 +95,20 @@ export default async function WorkPage({
           ))}
         </dl>
 
-        <ul className="mb-10 flex flex-wrap gap-x-5 gap-y-2">
-          {item.links.map((link) => (
-            <li key={link.href}>
-              <A
-                href={link.href}
-                className="inline-flex items-center py-1.5 text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground sm:py-0.5"
-              >
-                {link.label}
-              </A>
-            </li>
-          ))}
-        </ul>
+        {item.links.length > 0 && (
+          <ul className="mb-10 flex flex-wrap gap-x-5 gap-y-2">
+            {item.links.map((link) => (
+              <li key={link.href}>
+                <A
+                  href={link.href}
+                  className="inline-flex items-center py-1.5 text-sm font-medium text-link underline underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground sm:py-0.5"
+                >
+                  {link.label}
+                </A>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {page.figures && (
           <ul className="mb-10 grid gap-x-6 gap-y-4 sm:grid-flow-col sm:auto-cols-fr">
