@@ -5,7 +5,7 @@ export const screenshots = {
     height: 2400,
     widths: [480, 960, 1440, 1920, 2880, 3840],
     placeholder:
-      'data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAgCdASoYAA8APu1kqU2ppaOiMAgBMB2JaQAAeyAA/vCsdDAojtg1XfIa6RzYoAA=',
+      'data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZwAAW+j4+r20AAD+833ySA4v7b8Zupb150axgEQ8KQgA',
   },
   'vh-entry': {
     width: 3840,
